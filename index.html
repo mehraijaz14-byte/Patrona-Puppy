@@ -1,0 +1,5655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4="
+    crossorigin="anonymous"></script>
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Cinzel:wght@400;500;600&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    head {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #0d5c7a;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      padding: 30px;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      background: rgba(13, 92, 122, 0.8);
+      backdrop-filter: blur(10px);
+      height: 70px;
+    }
+
+    .header .logo {
+      font-size: 35px;
+      font-weight: bold;
+      color: rgb(21, 20, 20);
+      animation: logobounce 2s infinite;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+    }
+
+    @keyframe logobounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    /* NAV BUTTON BASE */
+    .nav-btn {
+      position: relative;
+      padding: 8px 16px;
+      color: white;
+      font-weight: 500;
+      text-decoration: none;
+      overflow: hidden;
+      transition: color 0.3s ease;
+    }
+
+    /* GLOW DOT */
+    .nav-btn::before {
+      content: "🐾";
+      position: absolute;
+      left: 50%;
+      bottom: -20px;
+      transform: translateX(-50%);
+      font-size: 14px;
+      opacity: 0;
+      transition: 0.3s ease;
+    }
+
+    /* UNDERLINE */
+    .nav-btn::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #ffcc00, #ffd84d);
+      border-radius: 5px;
+      transform: translateX(-50%);
+      transition: width 0.35s ease;
+    }
+
+    /* HOVER EFFECT */
+    .nav-btn:hover {
+      color: #ffcc00;
+    }
+
+    .nav-btn:hover::after {
+      width: 100%;
+    }
+
+    .nav-btn:hover::before {
+      opacity: 1;
+      bottom: -8px;
+    }
+
+    /* ACTIVE / CLICK FEEDBACK */
+    .nav-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* HERO */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+      color: white;
+    }
+
+    /* text */
+    .content h1 {
+      font-size: 60px;
+      line-height: 1.1;
+      color: #ffcc00;
+    }
+
+    .content p {
+      margin: 20px 0;
+      font-size: 16px;
+    }
+
+    .buttons {
+      margin-top: 25px;
+    }
+
+    .btn a {
+      padding: 14px 30px;
+      border-radius: 30px;
+      font-size: 15px;
+      cursor: pointer;
+      border: none;
+      margin-right: 10px;
+    }
+
+    .yellow a {
+      background: #ffcc00;
+      color: black;
+    }
+
+    .outline {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+    }
+
+    /* image */
+    .image img {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      object-fit: cover;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* floating image animation */
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    /* circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+      animation: move 8s infinite alternate;
+    }
+
+    .c1 {
+      width: 120px;
+      height: 120px;
+      background: #ffcc00;
+      top: 10%;
+      left: 10%;
+      background: url(images/puppyimg4html.jfif) no-repeat center center;
+      background-size: cover;
+      padding-top: 50px;
+    }
+
+    .c2 {
+      width: 80px;
+      height: 80px;
+      background: #ffcc00;
+      bottom: 20%;
+      left: 40%;
+      background: url(images/puppyimg4html.jfif) no-repeat center center;
+      background-size: cover;
+      padding-top: 30px;
+
+    }
+
+    .c3 {
+      width: 150px;
+      height: 150px;
+      background: #ffcc00;
+      top: 30%;
+      right: 20%;
+    }
+
+    @keyframes move {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(40px);
+      }
+    }
+
+    /* paw animation */
+    .paw {
+      position: absolute;
+      font-size: 40px;
+      bottom: 20%;
+      right: 40%;
+      animation: pawMove 5s infinite alternate;
+    }
+
+    .paw2 {
+      left: 30%;
+      bottom: 10%;
+      animation-delay: 1s;
+    }
+
+    @keyframes pawMove {
+      from {
+        transform: translateY(0) rotate(0);
+      }
+
+      to {
+        transform: translateY(-30px) rotate(15deg);
+      }
+    }
+
+    /* REVIEWS SECTION */
+    .reviews {
+      padding: 60px 80px;
+      background: #ffd84d;
+      text-align: center;
+    }
+
+    .reviews h2 {
+      margin-bottom: 40px;
+      font-size: 32px;
+      color: #333;
+    }
+
+    .reviews-container {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .review-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      width: 300px;
+    }
+
+    .stars {
+      font-size: 20px;
+      color: #ffcc00;
+      margin-bottom: 10px;
+    }
+
+    .review-text {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .reviewer-name {
+      font-weight: bold;
+      color: #333;
+    }
+
+    :root {
+      --vip-primary: #7b61ff;
+      --vip-secondary: #ff6b6b;
+      --vip-accent: #4ecdc4;
+      --vip-gold: #feca57;
+      --vip-dark: #2d3436;
+      --vip-light: #f8f9fa;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #ffcc00;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--vip-secondary), var(--vip-accent), var(--vip-primary));
+      border-radius: 2px;
+    }
+
+    /* VIP Gradient Border Styling */
+    .vip-gradient-border {
+      position: relative;
+      border-radius: 12px;
+      padding: 2px;
+      background: linear-gradient(45deg,
+          #ff6b6b,
+          #4ecdc4,
+          #45b7d1,
+          #96ceb4,
+          #feca57,
+          #ff6b6b);
+      background-size: 400% 400%;
+      animation: gradientFlow 8s ease infinite;
+    }
+
+    @keyframes gradientFlow {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .vip-gradient-select {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 500;
+      border: none;
+      border-radius: 10px;
+      color: #333;
+      cursor: pointer;
+      appearance: none;
+      transition: all 0.3s ease;
+    }
+
+    .vip-gradient-select:hover {
+      background: #FFF8F0;
+      transform: translateY(-1px);
+    }
+
+    .vip-gradient-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+      background: white;
+    }
+
+    .vip-gradient-select option {
+      padding: 12px;
+      font-size: 1rem;
+      background: white;
+      color: #333;
+    }
+
+    /* Pet Select Container */
+    .pet-select-container {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f5e6d3 0%, #e8d0b3 100%);
+      padding: 2px;
+    }
+
+    .pet-select {
+      background: white;
+      border: none;
+      padding: 14px 24px;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #5D4037;
+      width: 100%;
+      cursor: pointer;
+      appearance: none;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+
+    .pet-select:hover {
+      background: #FFF8F0;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(139, 69, 19, 0.1);
+    }
+
+    .pet-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.2);
+      background: white;
+    }
+
+    .pet-select-decoration {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: #8B4513;
+      z-index: 1;
+      font-size: 18px;
+      opacity: 0.7;
+    }
+
+    /* VIP Breed Cards */
+    .vip-breed-card {
+      background: whitesmoke;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      height: 100%;
+      border: 3px solid transparent;
+      position: relative;
+    }
+
+    .vip-breed-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      border-image: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57) 1;
+    }
+
+    .vip-breed-image {
+      height: 300px;
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .vip-breed-card:hover .vip-breed-image {
+      transform: scale(1.1);
+    }
+
+    .vip-breed-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: linear-gradient(45deg, var(--vip-primary), var(--vip-secondary));
+      color: white;
+      padding: 6px 15px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(123, 97, 255, 0.3);
+      z-index: 2;
+    }
+
+    .vip-breed-content {
+      padding: 25px;
+      position: relative;
+    }
+
+    .vip-breed-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--vip-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vip-breed-origin {
+      color: var(--vip-primary);
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-breed-origin i {
+      font-size: 1rem;
+    }
+
+    .vip-breed-description {
+      color: #666;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      height: 72px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .vip-breed-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f1f3f5;
+    }
+
+    .vip-stat-item {
+      text-align: center;
+    }
+
+    .vip-stat-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--vip-primary);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .vip-stat-label {
+      font-size: 0.8rem;
+      color: #999;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .vip-breed-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vip-tag {
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      color: #666;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .vip-tag:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .vip-tag i {
+      font-size: 0.8rem;
+    }
+
+    .vip-tag-country {
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+      color: #1976d2;
+    }
+
+    .vip-tag-type {
+      background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+      color: #7b1fa2;
+    }
+
+    /* Filter Status */
+    .vip-filter-status {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border: 2px solid #f1f3f5;
+      display: none;
+    }
+
+    .vip-filter-status.active {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .vip-filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .vip-filter-tag {
+      background: linear-gradient(135deg, var(--vip-primary), var(--vip-secondary));
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-filter-tag i {
+      cursor: pointer;
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .vip-filter-tag i:hover {
+      opacity: 1;
+    }
+
+    .vip-clear-all {
+      background: var(--vip-secondary);
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vip-clear-all:hover {
+      background: #ff5252;
+      transform: translateY(-2px);
+    }
+
+    /* No Results */
+    .vip-no-results {
+      text-align: center;
+      padding: 60px 20px;
+      color: #666;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .vip-no-results i {
+      font-size: 4rem;
+      color: #ddd;
+      margin-bottom: 20px;
+    }
+
+    .vip-no-results h4 {
+      color: #999;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    /* Puppy Gallery Styles */
+    .vip-puppy-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 4rem 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vip-puppy-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+      background-size: 400% 100%;
+      animation: gradientFlow 8s ease infinite;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .vip-breed-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .vip-breed-card {
+        margin-bottom: 20px;
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* gallary section css*/
+    :root {
+      --classic-gold: #D4AF37;
+      --royal-blue: #1E3A8A;
+      --cream-white: #FAF3E0;
+      --deep-navy: #0F172A;
+      --soft-sky: #E0F2FE;
+      --emerald: #10B981;
+      --rose-gold: #B76E79;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 10% 20%, hsl(46, 85%, 59%) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, hsla(225, 87%, 51%, 0.988) 0%, transparent 40%),
+        linear-gradient(45deg, transparent 65%, hsla(189, 96%, 63%, 0.98) 100%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* CLASSIC PROFESSIONAL HEADER */
+    .classic-header {
+      text-align: center;
+      margin: 40px auto 30px;
+      max-width: 1200px;
+      position: relative;
+    }
+
+    .header-title {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 600;
+      color: var(--cream-white);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .header-title::before {
+      content: '🐕';
+      position: absolute;
+      left: -60px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 36px;
+      filter: drop-shadow(0 4px 6px hsla(0, 23%, 97%, 0.89));
+    }
+
+    .header-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 3px;
+      background: linear-gradient(90deg,
+          transparent,
+          var(--classic-gold),
+          var(--royal-blue),
+          var(--classic-gold),
+          transparent);
+      border-radius: 2px;
+    }
+
+    .header-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: goldenrod;
+      font-style: italic;
+      margin-top: 20px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      position: relative;
+      padding: 0 20px;
+    }
+
+    .header-subtitle::before {
+      content: '❝';
+      position: absolute;
+      left: 0;
+      top: -10px;
+      font-size: 24px;
+      color: var(--classic-gold);
+    }
+
+    .header-subtitle::after {
+      content: '❞';
+      position: absolute;
+      right: 0;
+      bottom: -15px;
+      font-size: 24px;
+      color: var(--classic-gold);
+    }
+
+    /* ENHANCED CAROUSEL WITH 3D HOVER */
+    .carousel-3d {
+      max-width: 1400px;
+      margin: 30px auto;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 30px hsla(215, 77%, 41%, 0.871),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+      border: 3px solid rgba(212, 175, 55, 0.4);
+      position: relative;
+      height: 550px;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      perspective: 1500px;
+    }
+
+    .carousel-3d:hover {
+      transform: translateY(-15px) rotateX(3deg) rotateY(2deg);
+      box-shadow:
+        0 35px 70px -15px rgba(0, 0, 0, 0.4),
+        0 0 40px rgba(212, 175, 55, 0.8),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.9);
+    }
+
+    .carousel-inner {
+      border-radius: 22px;
+      overflow: hidden;
+      height: 100%;
+      transition: transform 0.6s ease;
+    }
+
+    .carousel-3d:hover .carousel-inner {
+      transform: translateZ(20px);
+    }
+
+    .carousel-item {
+      height: 100%;
+      position: relative;
+    }
+
+    .carousel-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to bottom,
+          transparent 50%,
+          rgba(15, 23, 42, 0.7) 100%);
+      z-index: 1;
+    }
+
+    .carousel-item img,
+    .carousel-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 8s ease;
+    }
+
+    .carousel-item.active img,
+    .carousel-item.active .carousel-video {
+      transform: scale(1.08);
+    }
+
+    .carousel-3d:hover .carousel-item.active img,
+    .carousel-3d:hover .carousel-item.active .carousel-video {
+      transform: scale(1.15);
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 2;
+      width: 90%;
+      height: 150px;
+      background: hsla(0, 0%, 43%, 0.039);
+      backdrop-filter: blur(10px);
+      padding: 25px 40px;
+      border-radius: 20px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .carousel-3d:hover .carousel-caption {
+      transform: translateX(-50%) translateZ(40px);
+      background: #f7f26811;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 20px 50px hsla(204, 85%, 53%, 0.953);
+    }
+
+    .carousel-caption h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      color: var(--cream-white);
+      margin-bottom: 10px;
+      text-shadow: 0 2px 8px hsla(249, 100%, 55%, 0.97);
+      transition: all 0.6s ease;
+    }
+
+    .carousel-3d:hover .carousel-caption h3 {
+      text-shadow: 0 3px 15px hsla(59, 96%, 55%, 0.836);
+      letter-spacing: 0.5px;
+    }
+
+    .carousel-caption p {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.95);
+      font-style: italic;
+    }
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 70px;
+      height: 70px;
+      background: hwb(0 98% 2% / 0.904);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      margin: 0 30px;
+      border: 3px solid var(--classic-gold);
+      box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(212, 175, 55, 0.4);
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 3;
+    }
+
+    .carousel-3d:hover .carousel-control-prev,
+    .carousel-3d:hover .carousel-control-next {
+      transform: translateY(-50%) translateZ(30px);
+      box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(212, 175, 55, 0.6);
+    }
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background: white;
+      transform: translateY(-50%) scale(1.15) translateZ(40px);
+      box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.3),
+        0 0 30px rgba(212, 175, 55, 0.6);
+    }
+
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      width: 30px;
+      height: 30px;
+      background-size: 100%;
+      filter: invert(0.5) sepia(1) saturate(5) hue-rotate(0deg);
+    }
+
+    .carousel-indicators {
+      bottom: 20px;
+      transition: all 0.6s ease;
+    }
+
+    .carousel-3d:hover .carousel-indicators {
+      transform: translateY(-5px);
+    }
+
+    .carousel-indicators button {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: transparent;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+    }
+
+    .carousel-indicators button.active {
+      background: var(--classic-gold);
+      transform: scale(1.3);
+      box-shadow: 0 0 15px var(--classic-gold);
+    }
+
+    /* PAGE HEAD - CLASSIC STYLE */
+    .page-head {
+      background: linear-gradient(135deg,
+          lch(58.7% 45.69 261.09 / 0.98) 0%,
+          hsla(57, 97%, 62%, 0.949) 100%);
+      border-radius: 20px;
+      padding: 20px;
+      margin: 30px auto;
+      max-width: 1800px;
+      box-shadow:
+        0 15px 35px rgba(0, 0, 0, 0.08),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.2),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      position: relative;
+      overflow: hidden;
+      max-height: 250%;
+
+      /* 3D hover animation properties */
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    /* 3D hover effect */
+    .page-head:hover {
+      transform: translateY(-15px) translateZ(40px) rotateX(3deg) rotateY(1deg);
+      box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.15),
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 5px 15px rgba(0, 0, 0, 0.05),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.3),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.9);
+
+      /* Enhanced 3D layered shadows */
+      --shadow-depth: 30px;
+      --shadow-blur: 40px;
+      --shadow-spread: 5px;
+
+      box-shadow:
+        0 40px 60px -20px rgba(0, 0, 0, 0.3),
+
+        /* Mid shadow */
+        0 25px 40px -10px rgba(0, 0, 0, 0.2),
+
+        /* Close shadow */
+        0 10px 20px rgba(0, 0, 0, 0.1),
+
+        /* Colored ambient shadows */
+        15px 25px 40px rgba(212, 175, 55, 0.1),
+        -15px 25px 40px rgba(20, 83, 255, 0.1),
+
+        /* Inset details */
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+        inset 0 0 20px rgba(255, 255, 255, 0.2);
+
+    }
+
+    /* Optional: Add a subtle floating animation when not hovering */
+    .page-head {
+      animation: floatSection 6s ease-in-out infinite;
+    }
+
+    @keyframes floatSection {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    /* Pause floating animation on hover */
+    .page-head:hover {
+      animation-play-state: paused;
+    }
+
+    /* Enhanced before element animation on hover */
+    .page-head:hover::before {
+      height: 8px;
+      background: linear-gradient(90deg,
+          var(--classic-gold),
+          var(--rose-gold),
+          var(--emerald),
+          var(--sapphire-blue),
+          var(--classic-gold));
+      animation-duration: 3s;
+      filter: brightness(1.2);
+    }
+
+    /* Add a subtle after element for more 3D effect */
+    .page-head::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 20px;
+      background: radial-gradient(ellipse at center,
+          rgba(0, 0, 0, 0.2) 0%,
+          transparent 70%);
+      border-radius: 50%;
+      z-index: -1;
+      transition: all 0.5s ease;
+      opacity: 0;
+    }
+
+    .page-head:hover::after {
+      opacity: 0.6;
+      bottom: -15px;
+      width: 95%;
+      height: 30px;
+    }
+
+    /* Optional: Add depth to h1 on hover */
+    .page-head:hover h1 {
+      transform: translateZ(30px);
+      transition: transform 0.5s ease;
+    }
+
+    .page-head h1 {
+      transition: transform 0.5s ease;
+    }
+
+    /* ENHANCED FILTERS WITH 3D HOVER AND COLORFUL ANIMATION */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      width: 26%;
+      height: 37px;
+      padding: 3px 20px;
+
+
+
+    }
+
+    .filter-group {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 20%;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+
+    }
+
+    .filters input,
+    .filters select {
+      width: 100%;
+      padding: 16px 22px;
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.95);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--deep-navy);
+      outline: none;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      box-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.05),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      transform: translateZ(0);
+      position: relative;
+      z-index: 2;
+    }
+
+    .filters input::placeholder {
+      color: #94A3B8;
+      font-style: italic;
+    }
+
+
+    .filter-group::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 18px;
+      background: linear-gradient(45deg,
+          #ff0000,
+          #ff8000,
+          #ffff00,
+          #80ff00,
+          #00ff80,
+          #00ffff,
+          #0080ff,
+          #8000ff,
+          #ff0080,
+          #ff0000);
+      background-size: 400% 400%;
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      animation: rainbowGlow 8s linear infinite;
+      filter: blur(8px);
+    }
+
+    @keyframes rainbowGlow {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    .filter-group:hover::before {
+      opacity: 0.8;
+    }
+
+    .filters input:focus,
+    .filters select:focus,
+    .filter-group:hover input,
+    .filter-group:hover select {
+      transform: translateY(-8px) translateZ(20px) scale(1.05);
+      box-shadow:
+        0 25px 50px rgba(30, 58, 138, 0.2),
+        0 15px 35px rgba(212, 175, 55, 0.3),
+        0 0 35px rgba(212, 175, 55, 0.6);
+      border-color: var(--classic-gold);
+      background: white;
+    }
+
+    .filters select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='%23D4AF37'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 20px;
+      padding-right: 60px;
+    }
+
+    /*  GALLERY WITH 3D HOVER */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(250px, 1fr));
+      /* key */
+      gap: 20px;
+      width: 100%;
+      /* flexible container */
+      max-width: 1200px;
+      /* optional */
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+
+
+    .gallery-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(250, 243, 224, 0.95));
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      box-shadow: 0 15px 30px #068ed7b7,
+        0 0 0 1px hsla(46, 65%, 52%, 0.448),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      position: relative;
+      z-index: 1;
+      transform: translateZ(0);
+      width: 100%;
+
+
+    }
+
+
+    .gallery-card::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 24px;
+      background: linear-gradient(45deg,
+          var(--classic-gold),
+          var(--royal-blue),
+          var(--emerald),
+          var(--rose-gold),
+          var(--classic-gold));
+      background-size: 300% 300%;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      animation: cardRoyalGlow 10s linear infinite;
+      filter: blur(15px);
+    }
+
+    @keyframes cardRoyalGlow {
+      0% {
+        background-position: 0% 50%;
+        opacity: 0.3;
+      }
+
+      25% {
+        background-position: 50% 100%;
+        opacity: 0.6;
+      }
+
+      50% {
+        background-position: 100% 50%;
+        opacity: 0.3;
+      }
+
+      75% {
+        background-position: 50% 0%;
+        opacity: 0.6;
+      }
+
+      100% {
+        background-position: 0% 50%;
+        opacity: 0.3;
+      }
+    }
+
+    .gallery-card:hover::before {
+      opacity: 1;
+    }
+
+    .gallery-card:hover {
+      transform:
+        translateY(-25px) rotateX(10deg) rotateY(5deg) scale(1.08) translateZ(20px);
+      box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.2),
+        0 25px 50px rgba(30, 58, 138, 0.25),
+        0 0 50px rgba(212, 175, 55, 0.7);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+      transform-origin: center;
+      border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .gallery-card:hover img {
+      transform: scale(1.15) rotate(2deg) translateZ(10px);
+    }
+
+    .card-body {
+      padding: 25px;
+      background: transparent;
+      position: relative;
+      z-index: 2;
+      transition: all 0.6s ease;
+    }
+
+    .gallery-card:hover .card-body {
+      transform: translateZ(15px);
+    }
+
+    .card-body h5 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--deep-navy);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .card-body h5::before {
+      content: '👑';
+      font-size: 22px;
+      filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.15));
+      transform: perspective(100px) rotateY(-8deg);
+      display: inline-block;
+      transition: transform 0.6s ease;
+    }
+
+    .gallery-card:hover .card-body h5::before {
+      transform: perspective(100px) rotateY(0deg) scale(1.2);
+    }
+
+    .meta {
+      font-size: 14px;
+      color: #64748B;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+    }
+
+    .meta::before {
+      content: '🎖️';
+      font-size: 14px;
+      filter: drop-shadow(1px 1px 2px rgba(0, 0, 0, 0.1));
+    }
+
+    /* ENHANCED AESTHETIC SIDE PANEL */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+      z-index: 1000;
+    }
+
+    .backdrop.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .side-panel {
+      position: fixed;
+      right: -700px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 650px;
+      max-height: 92vh;
+      background: linear-gradient(165deg,
+          rgba(255, 255, 255, 0.98) 0%,
+          rgba(250, 243, 224, 0.98) 100%);
+      border-radius: 30px;
+      box-shadow:
+        -35px 0 120px rgba(0, 0, 0, 0.45),
+        0 0 60px rgba(212, 175, 55, 0.5),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.95);
+      z-index: 1001;
+      overflow: hidden;
+      transition: right 0.8s cubic-bezier(0.23, 1, 0.32, 1.275);
+      border: 5px solid rgba(212, 175, 55, 0.6);
+      transform-style: preserve-3d;
+      perspective: 2000px;
+    }
+
+    .side-panel.open {
+      right: 50px;
+      animation: royalFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes royalFloat {
+
+      0%,
+      100% {
+        transform: translateY(-50%);
+      }
+
+      25% {
+        transform: translateY(calc(-50% - 12px)) rotate(0.8deg);
+      }
+
+      75% {
+        transform: translateY(calc(-50% + 12px)) rotate(-0.8deg);
+      }
+    }
+
+    /* ENHANCED ROYAL COLORFUL BORDER */
+    .side-panel::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      right: -6px;
+      bottom: -6px;
+      background: linear-gradient(45deg,
+          #ff6b6b,
+          #ffa726,
+          #ffee58,
+          #66bb6a,
+          #42a5f5,
+          #7e57c2,
+          #ec407a,
+          #ff6b6b);
+      background-size: 600% 600%;
+      border-radius: 36px;
+      z-index: -1;
+      opacity: 0.95;
+      animation: royalBorder 18s linear infinite;
+      filter: blur(6px);
+    }
+
+    @keyframes royalBorder {
+      0% {
+        background-position: 0% 0%;
+      }
+
+      25% {
+        background-position: 100% 0%;
+      }
+
+      50% {
+        background-position: 100% 100%;
+      }
+
+      75% {
+        background-position: 0% 100%;
+      }
+
+      100% {
+        background-position: 0% 0%;
+      }
+    }
+
+    .panel-head {
+      padding: 45px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      transform-style: preserve-3d;
+    }
+
+    .panel-head::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.4) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.3) 0%, transparent 50%),
+        linear-gradient(45deg, transparent 40%, rgba(255, 255, 255, 0.1) 50%, transparent 60%);
+      animation: panelShimmer 8s linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes panelShimmer {
+      0% {
+        transform: translateX(-100%) translateY(-100%) rotate(45deg);
+      }
+
+      100% {
+        transform: translateX(100%) translateY(100%) rotate(45deg);
+      }
+    }
+
+    .panel-head::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg,
+          transparent 30%,
+          rgba(255, 255, 255, 0.05) 50%,
+          transparent 70%);
+      z-index: 2;
+    }
+
+    .panel-head img {
+      width: 150px;
+      height: 150px;
+      border-radius: 25px;
+      object-fit: cover;
+      border: 6px solid var(--classic-gold);
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(212, 175, 55, 0.8),
+        inset 0 0 20px rgba(255, 255, 255, 0.3);
+      transform: perspective(1500px) rotateY(-15deg) translateZ(20px);
+      transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1.275);
+      z-index: 3;
+      position: relative;
+    }
+
+    .side-panel.open .panel-head img:hover {
+      transform: perspective(1500px) rotateY(0deg) scale(1.15) translateZ(40px);
+      box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.6),
+        0 0 50px rgba(212, 175, 55, 1);
+    }
+
+    .panel-head-content {
+      flex: 1;
+      z-index: 3;
+      position: relative;
+      transform: translateZ(25px);
+    }
+
+    .panel-head h5 {
+      font-family: 'Cinzel', serif;
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: white;
+      text-shadow:
+        0 2px 12px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(212, 175, 55, 0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .panel-head small {
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      color: rgba(255, 255, 255, 0.95);
+      font-style: italic;
+      display: block;
+      margin-top: 5px;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .panel-body {
+      padding: 45px;
+      max-height: 550px;
+      overflow-y: auto;
+      background: linear-gradient(135deg,
+          rgba(255, 255, 255, 0.98) 0%,
+          rgba(250, 243, 224, 0.98) 100%);
+      position: relative;
+    }
+
+    .panel-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(30, 58, 138, 0.05) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .panel-body::-webkit-scrollbar {
+      width: 12px;
+    }
+
+    .panel-body::-webkit-scrollbar-track {
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 10px;
+    }
+
+    .panel-body::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--classic-gold), var(--royal-blue));
+      border-radius: 10px;
+      border: 3px solid rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .panel-body p {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: rgba(255, 255, 255, 0.7);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(5px);
+    }
+
+    .panel-body p:hover {
+      transform: translateX(20px) translateZ(10px);
+      padding-left: 30px;
+      border-bottom-color: var(--classic-gold);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.1),
+        0 0 20px rgba(212, 175, 55, 0.3);
+    }
+
+    .panel-body p::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 5px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--classic-gold), var(--royal-blue));
+      border-radius: 3px;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .panel-body p:hover::before {
+      opacity: 1;
+    }
+
+    .panel-body p strong {
+      color: var(--royal-blue);
+      font-family: 'Cinzel', serif;
+      font-size: 17px;
+      min-width: 160px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+    }
+
+    .panel-body p span {
+      color: #475569;
+      font-size: 17px;
+      line-height: 1.8;
+      flex: 1;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ENHANCED 3D EMOJIS */
+    #panelSize::before,
+    #panelLife::before,
+    #panelTemp::before,
+    #panelBehavior::before,
+    #panelDiet::before,
+    #panelTraining::before,
+    #panelOwnerTips::before,
+    #panelCoat::before,
+    #panelWeight::before {
+      content: '';
+      font-size: 22px;
+      transform: perspective(120px) rotateY(-15deg);
+      transition: transform 0.6s ease;
+      display: inline-block;
+    }
+
+    .panel-body p:hover strong::before {
+      transform: perspective(120px) rotateY(0deg) scale(1.3);
+    }
+
+    #panelSize::before {
+      content: '⚜️';
+    }
+
+    #panelLife::before {
+      content: '⏳';
+    }
+
+    #panelTemp::before {
+      content: '😊';
+    }
+
+    #panelBehavior::before {
+      content: '🏃‍♂️';
+    }
+
+    #panelDiet::before {
+      content: '🍖';
+    }
+
+    #panelTraining::before {
+      content: '🎓';
+    }
+
+    #panelOwnerTips::before {
+      content: '💡';
+    }
+
+    #panelCoat::before {
+      content: '🧥';
+    }
+
+    #panelWeight::before {
+      content: '⚖️';
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 35px;
+      right: 35px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--classic-gold), var(--royal-blue));
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      color: white;
+      font-size: 26px;
+      cursor: pointer;
+      box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.5),
+        0 0 25px rgba(212, 175, 55, 0.8);
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1.275);
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .close-btn:hover {
+      transform: rotate(180deg) scale(1.25) translateZ(20px);
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.6),
+        0 0 35px rgba(212, 175, 55, 1);
+      background: linear-gradient(135deg, var(--royal-blue), var(--classic-gold));
+    }
+
+    #viewFull {
+      display: block;
+      width: 100%;
+      padding: 22px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--classic-gold), var(--royal-blue));
+      color: white;
+      text-decoration: none;
+      border-radius: 20px;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      margin-top: 35px;
+      transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      border: 4px solid rgba(255, 255, 255, 0.6);
+      font-size: 19px;
+      letter-spacing: 1px;
+      transform-style: preserve-3d;
+    }
+
+    #viewFull::before {
+      content: '🔗';
+      margin-right: 12px;
+      font-size: 22px;
+      filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, 0.4));
+      display: inline-block;
+      transition: transform 0.6s ease;
+    }
+
+    #viewFull::after {
+      content: '';
+      position: absolute;
+      top: -150%;
+      left: -150%;
+      width: 400%;
+      height: 400%;
+      background: linear-gradient(45deg,
+          transparent,
+          rgba(255, 255, 255, 0.6),
+          transparent);
+      transition: all 1.2s ease;
+      transform: rotate(45deg);
+    }
+
+    #viewFull:hover {
+      transform: translateY(-10px) scale(1.05) translateZ(25px);
+      box-shadow:
+        0 25px 60px rgba(30, 58, 138, 0.6),
+        0 0 50px rgba(212, 175, 55, 0.9);
+      letter-spacing: 1.8px;
+      background: linear-gradient(135deg, var(--royal-blue), var(--classic-gold));
+    }
+
+    #viewFull:hover::before {
+      transform: rotate(15deg) scale(1.2);
+    }
+
+    #viewFull:hover::after {
+      top: 0;
+      left: 0;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1200px) {
+      .carousel-3d {
+        height: 450px;
+      }
+
+      .side-panel {
+        width: 550px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .classic-header {
+        margin: 20px auto;
+      }
+
+      .header-title {
+        font-size: 36px;
+      }
+
+      .header-title::before {
+        left: -40px;
+        font-size: 28px;
+      }
+
+      .carousel-3d {
+        height: 350px;
+        margin: 20px auto;
+      }
+
+      .carousel-caption {
+        padding: 15px 25px;
+        bottom: 30px;
+      }
+
+      .carousel-caption h3 {
+        font-size: 24px;
+      }
+
+      .side-panel {
+        width: 90vw;
+        right: -90vw;
+      }
+
+      .side-panel.open {
+        right: 5vw;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px 10px;
+      }
+
+      .panel-head {
+        padding: 25px;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .panel-head img {
+        width: 120px;
+        height: 120px;
+        margin-bottom: 15px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header-title {
+        font-size: 28px;
+      }
+    }
+
+    ;
+
+    .carousel-3d {
+      height: 250px;
+    }
+
+    .page-head {
+      padding: 25px;
+      margin: 15px;
+    }
+
+    .page-head h1 {
+      font-size: 32px;
+    }
+
+    .filters {
+      flex-direction: column;
+    }
+
+    .filter-group {
+      min-width: 100%;
+    }
+
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+
+    .panel-body {
+      padding: 25px;
+    }
+
+    .panel-body p {
+      flex-direction: column;
+      gap: 3px;
+
+    }
+
+    .panel-body p strong {
+      min-width: auto;
+      width: 2%;
+    }
+
+    .carousel-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carousel-inner,
+    .carousel-item {
+      height: 550px;
+    }
+
+    .carousel-3d .carousel-item img,
+    .carousel-item video {
+      height: 100%;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      /* Improved for responsiveness */
+      gap: 30px;
+      /* Increased gap to allow for the 'hover' scale effect */
+      perspective: 2000px;
+      /* Add perspective here */
+      padding: 50px;
+      /* Extra padding so cards don't cut off when they expand */
+    }
+
+
+
+    header#blog {
+      text-align: center;
+      padding: 30px 20px;
+      margin-bottom: 40px;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    header#blog h1 {
+      color: #ffcc00;
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    header#blog p {
+      color: #ffcc00;
+      font-size: 1.4rem;
+      letter-spacing: 1.5px;
+      font-weight: 600;
+    }
+
+    .blog-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      padding: 20px;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      background-color: #fff;
+      padding: 30px 0;
+    }
+
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      padding: 10px;
+    }
+
+    .blog-card {
+      flex: 0 0 calc(100% / 3 - 20px);
+      margin: 0 10px;
+      background-color: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .blog-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .blog-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .blog-content {
+      padding: 25px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-content h2 {
+      color: #2c3e50;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+      line-height: 1.4;
+    }
+
+    .blog-content p {
+      color: #546e7a;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .read-more {
+      display: inline-block;
+      background: linear-gradient(to right, #ff8c69, #ff6b95);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(255, 140, 105, 0.3);
+      align-self: flex-start;
+    }
+
+    .read-more:hover {
+      background: linear-gradient(to right, #ff6b95, #ff8c69);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(255, 140, 105, 0.4);
+    }
+
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 30px;
+      gap: 20px;
+    }
+
+    .carousel-btn {
+      background-color: #5a7d9a;
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .carousel-btn:hover {
+      background-color: #ff8c69;
+      transform: scale(1.1);
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 10px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: #d1d8e0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background-color: #ff8c69;
+      transform: scale(1.3);
+    }
+
+    .puppy-counter {
+      background-color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+      color: #5a7d9a;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .puppy-icon {
+      color: #ffcc00;
+      margin-right: 5px;
+    }
+
+    /* Responsive design */
+    @media (max-width: 1024px) {
+      .blog-card {
+        flex: 0 0 calc(100% / 2 - 20px);
+      }
+
+      header#blog h1 {
+        font-size: 2.4rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .blog-card {
+        flex: 0 0 calc(100% - 20px);
+      }
+
+      header#blog h1 {
+        font-size: 2rem;
+      }
+
+      header#blog p {
+        font-size: 1.2rem;
+      }
+
+      .carousel-btn {
+        width: 45px;
+        height: 45px;
+      }
+    }
+
+    /* Fix for broken image link */
+    .blog-card:nth-child(3) img {
+      background-color: #f0f7ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #5a7d9a;
+      font-weight: bold;
+      font-size: 1.1rem;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .blog-card:nth-child(3) img::before {
+      content: "Image Not Loaded - Cute Puppy";
+    }
+
+    .diet-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(255, 215, 0, 0.25);
+    }
+
+
+    .diet-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+
+
+    .diet-card h3 {
+      margin: 15px 0 10px;
+      color: #ffcc00;
+    }
+
+
+    .diet-card p {
+      padding: 0 15px 20px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: black;
+    }
+
+    /* Age Grid - Fixed Flip Cards */
+    .age-section {
+      color: #ffcc00;
+    }
+
+    .age-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      perspective: 1200px;
+    }
+
+    .age-card {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      /* Increased for better content display */
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-radius: 16px;
+      cursor: pointer;
+      margin-left: 15px;
+      margin-right: 15px;
+      margin-bottom: 15px;
+    }
+
+    .age-card:hover {
+      transform: rotateY(180deg);
+    }
+
+    .age-card .front,
+    .age-card .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+
+    .age-card .front {
+      background: #fff;
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+      text-align: center;
+    }
+
+    .age-card .back {
+      background: linear-gradient(135deg, #ffcc00, #ffd84d);
+      color: #111;
+      transform: rotateY(180deg);
+      text-align: center;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .front img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
+      margin-bottom: 15px;
+    }
+
+    .front h3 {
+      margin: 15px 0 10px;
+      color: #ffcc00;
+      font-size: 1.5rem;
+    }
+
+    .front p {
+      color: #333;
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .back h3 {
+      margin-bottom: 15px;
+      color: #111;
+      font-size: 1.5rem;
+    }
+
+    .back p {
+      font-size: 1rem;
+      line-height: 1.7;
+      color: #222;
+    }
+
+
+    /* FOOTER */
+    .footer {
+      background: #0d5c7a;
+      color: #fff;
+      padding: 60px 40px 20px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 40px;
+      align-items: flex-start;
+    }
+
+    .footer-box h2.logo {
+      font-size: 26px;
+      margin-bottom: 15px;
+      color: #ffcc00;
+    }
+
+    .footer-box h3 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: black;
+    }
+
+    .footer-box p {
+      font-size: 14px;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    .footer-box ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+
+    .footer-box ul li {
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: #ffcc00;
+    }
+
+    .footer-box ul li a {
+      color: #fff;
+      text-decoration: none;
+      opacity: 0.85;
+      transition: 0.3s;
+      color: white;
+    }
+
+    .footer-box ul li a:hover {
+      opacity: 1;
+      padding-left: 5px;
+    }
+
+    .contact li {
+      margin-bottom: 8px;
+      color: #ffcc00;
+      padding: 10px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(46, 38, 38, 0.3);
+      margin-top: 40px;
+      padding-top: 15px;
+      font-size: 14px;
+      opacity: 0.9;
+      color: black;
+    }
+
+    .paw {
+      position: absolute;
+      font-size: 40px;
+      opacity: 0.15;
+      animation: floatPaw 6s infinite ease-in-out;
+    }
+
+    .paw1 {
+      top: 20%;
+      left: 10%;
+    }
+
+    .paw2 {
+      top: 60%;
+      left: 80%;
+      animation-delay: 2s;
+    }
+
+    .paw3 {
+      top: 40%;
+      left: 50%;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatPaw {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-30px) rotate(20deg);
+      }
+
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    /*--------------services--------------------*/
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-secondary: #FFD700;
+      --gold-light: #F5E8AA;
+      --navy-dark: #0A2342;
+      --navy-medium: #0d5c7a;
+      --navy-light: #1E90FF;
+      --cream: #FFF8F0;
+      --ivory: #FFFFF0;
+      --charcoal: #2C3E50;
+      --transition-luxe: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      --shadow-luxe: 0 25px 50px rgba(10, 35, 66, 0.15);
+      --shadow-gold: 0 10px 30px rgba(212, 175, 55, 0.25);
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(13, 92, 122, 0.05) 0%, transparent 40%);
+      z-index: -1;
+    }
+
+    .wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 100px;
+    }
+
+    .section-box {
+      background: linear-gradient(145deg, rgba(10, 35, 66, 0.95), rgba(13, 92, 122, 0.95));
+      border-radius: 40px;
+      padding: 70px 60px;
+      box-shadow: var(--shadow-luxe);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .section-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg,
+          transparent,
+          var(--gold-primary),
+          var(--gold-secondary),
+          var(--gold-primary),
+          transparent);
+      animation: shimmer 3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% 0;
+      }
+
+      100% {
+        background-position: 200% 0;
+      }
+    }
+
+    .section-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 70% 80%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .fade-top {
+      opacity: 0;
+      transform: translateY(-40px);
+      animation: fadeTop 1.2s ease forwards;
+    }
+
+    @keyframes fadeTop {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 70px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-heading h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-heading h1::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 200px;
+      height: 3px;
+      background: linear-gradient(90deg,
+          transparent,
+          var(--gold-primary),
+          var(--gold-secondary),
+          transparent);
+    }
+
+    .section-heading p {
+      color: var(--ivory);
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 30px auto 0;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Luxury Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 40px;
+      perspective: 2000px;
+    }
+
+    /* Luxury Service Card */
+    .service-card-luxury {
+      background: linear-gradient(145deg, #FFFFFF, #FAF9F6);
+      border-radius: 30px;
+      position: relative;
+      height: 380px;
+      cursor: pointer;
+      transform-style: preserve-3d;
+      transition: var(--transition-luxe);
+      box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .service-card-luxury:hover {
+      transform: translateY(-15px);
+      box-shadow:
+        0 35px 70px rgba(10, 35, 66, 0.2),
+        0 0 0 1px rgba(212, 175, 55, 0.3);
+    }
+
+    .service-card-inner-luxury {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      border-radius: 30px;
+    }
+
+    .service-card-luxury:hover .service-card-inner-luxury {
+      transform: rotateY(180deg);
+    }
+
+    /* Card Front Luxury */
+    .service-card-front-luxury,
+    .service-card-back-luxury {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 30px;
+      overflow: hidden;
+    }
+
+    .service-card-front-luxury {
+      background: linear-gradient(145deg, #FFFFFF, #FAF9F6);
+      z-index: 2;
+    }
+
+    .service-card-front-luxury::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg,
+          var(--gold-primary),
+          var(--gold-secondary),
+          var(--gold-primary));
+      border-radius: 30px 30px 0 0;
+    }
+
+    /* Icon Container */
+    .icon-container {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, var(--cream), var(--ivory));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 30px;
+      position: relative;
+      box-shadow:
+        0 15px 35px rgba(212, 175, 55, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      border: 2px solid rgba(212, 175, 55, 0.2);
+      transition: var(--transition-luxe);
+    }
+
+    .service-card-luxury:hover .icon-container {
+      transform: scale(1.15) rotate(10deg);
+      box-shadow:
+        0 20px 45px rgba(212, 175, 55, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .icon-container i {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 3px 10px rgba(212, 175, 55, 0.2));
+    }
+
+    .service-card-front-luxury h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .service-card-front-luxury p {
+      color: #666;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      opacity: 0.9;
+      margin: 0;
+    }
+
+    /* Card Back Luxury */
+    .service-card-back-luxury {
+      background: linear-gradient(145deg, var(--navy-dark), var(--navy-medium));
+      color: var(--ivory);
+      transform: rotateY(180deg);
+      padding: 40px 35px;
+    }
+
+    .service-card-back-luxury::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.08) 0%, transparent 50%);
+    }
+
+    .service-card-back-luxury h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: var(--gold-secondary);
+      margin-bottom: 25px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .service-card-back-luxury p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      opacity: 0.95;
+      margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .luxury-features {
+      display: flex;
+      gap: 15px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .luxury-feature {
+      background: rgba(212, 175, 55, 0.15);
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      transition: var(--transition-luxe);
+    }
+
+    .luxury-feature:hover {
+      transform: translateY(-3px);
+      background: rgba(212, 175, 55, 0.25);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.15);
+    }
+
+    /* Premium Badge */
+    .premium-badge {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+      color: var(--navy-dark);
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-gold);
+      z-index: 10;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transform: rotate(5deg);
+    }
+
+    /* Floating Animation */
+    @keyframes floatLuxury {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-20px);
+      }
+    }
+
+    /* Stagger animations */
+    .service-card-luxury:nth-child(1) {
+      animation: floatLuxury 6s ease-in-out infinite;
+    }
+
+    .service-card-luxury:nth-child(2) {
+      animation: floatLuxury 6s ease-in-out infinite 0.5s;
+    }
+
+    .service-card-luxury:nth-child(3) {
+      animation: floatLuxury 6s ease-in-out infinite 1s;
+    }
+
+    .service-card-luxury:nth-child(4) {
+      animation: floatLuxury 6s ease-in-out infinite 1.5s;
+    }
+
+    .service-card-luxury:nth-child(5) {
+      animation: floatLuxury 6s ease-in-out infinite 2s;
+    }
+
+    .service-card-luxury:nth-child(6) {
+      animation: floatLuxury 6s ease-in-out infinite 2.5s;
+    }
+
+    .service-card-luxury:nth-child(7) {
+      animation: floatLuxury 6s ease-in-out infinite 3s;
+    }
+
+    .service-card-luxury:nth-child(8) {
+      animation: floatLuxury 6s ease-in-out infinite 3.5s;
+    }
+
+    .service-card-luxury:nth-child(9) {
+      animation: floatLuxury 6s ease-in-out infinite 4s;
+    }
+
+    .service-card-luxury:nth-child(10) {
+      animation: floatLuxury 6s ease-in-out infinite 4.5s;
+    }
+
+    .service-card-luxury:nth-child(11) {
+      animation: floatLuxury 6s ease-in-out infinite 5s;
+    }
+
+    .service-card-luxury:nth-child(12) {
+      animation: floatLuxury 6s ease-in-out infinite 5.5s;
+    }
+
+    /* Query Section Luxury */
+    .query-content-luxury {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .query-info-luxury {
+      color: var(--ivory);
+    }
+
+    .query-info-luxury h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--gold-light);
+      margin-bottom: 25px;
+      line-height: 1.2;
+    }
+
+    .query-info-luxury p {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      opacity: 0.9;
+      margin-bottom: 35px;
+    }
+
+    .query-info-luxury ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .query-info-luxury li {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 12px 20px;
+      border-radius: 15px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      transition: var(--transition-luxe);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .query-info-luxury li:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
+      border-color: rgba(212, 175, 55, 0.4);
+    }
+
+    .query-box-luxury {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 240, 0.95));
+      border-radius: 30px;
+      padding: 50px 40px;
+      box-shadow: var(--shadow-luxe);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .query-box-luxury h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--navy-dark);
+      text-align: center;
+      margin-bottom: 35px;
+      position: relative;
+    }
+
+    .query-box-luxury h3::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-primary), var(--gold-secondary));
+    }
+
+    .form-luxury {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-luxury,
+    .textarea-luxury {
+      padding: 16px 20px;
+      border-radius: 15px;
+      border: 2px solid #E8E8E8;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      outline: none;
+      transition: var(--transition-luxe);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .input-luxury:focus,
+    .textarea-luxury:focus {
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+      background: white;
+    }
+
+    .textarea-luxury {
+      resize: none;
+      height: 150px;
+    }
+
+    .btn-luxury {
+      padding: 18px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-secondary));
+      color: var(--navy-dark);
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition-luxe);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 10px;
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-luxury:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, var(--gold-secondary), var(--gold-primary));
+    }
+
+    .answer-box-luxury {
+      margin-top: 30px;
+      background: linear-gradient(145deg, var(--navy-dark), var(--navy-medium));
+      border: 2px solid rgba(212, 175, 55, 0.3);
+      padding: 25px;
+      border-radius: 20px;
+      display: none;
+      animation: fadeIn 0.5s ease;
+      color: var(--ivory);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .answer-box-luxury strong {
+      color: var(--gold-secondary);
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .answer-box-luxury p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .services-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 35px;
+      }
+
+      .service-card-luxury {
+        height: 360px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .wrapper {
+        gap: 80px;
+      }
+
+      .section-box {
+        padding: 60px 40px;
+      }
+
+      .section-heading h1 {
+        font-size: 3rem;
+      }
+
+      .query-content-luxury {
+        grid-template-columns: 1fr;
+        gap: 50px;
+      }
+
+      .query-info-luxury ul {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 30px 15px;
+      }
+
+      .section-box {
+        padding: 50px 30px;
+        border-radius: 35px;
+      }
+
+      .section-heading h1 {
+        font-size: 2.5rem;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .service-card-luxury {
+        height: 350px;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+
+      .icon-container {
+        width: 80px;
+        height: 80px;
+      }
+
+      .icon-container i {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .section-box {
+        padding: 40px 25px;
+        border-radius: 30px;
+      }
+
+      .section-heading h1 {
+        font-size: 2.2rem;
+      }
+
+      .service-card-luxury {
+        height: 340px;
+      }
+
+      .service-card-front-luxury h3,
+      .service-card-back-luxury h3 {
+        font-size: 1.6rem;
+      }
+
+      .premium-badge {
+        top: 20px;
+        right: 20px;
+        padding: 8px 18px;
+        font-size: 0.8rem;
+      }
+    }
+ /* =========================
+   LUXURY REVIEW SECTION
+========================= */
+
+      /* Review Form Container */
+      
+      .review-form {
+          background: #0d5c7a;
+          padding: 40px;
+          max-width: 600px;
+          margin: 60px auto 0;
+          border-radius: 12px;
+          box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      }
+
+          /* Form Title */
+          .review-form h3 {
+              text-align: center;
+              margin-bottom: 30px;
+              color: #ffcc00;
+              font-weight: 600;
+          }
+
+          /* Form Groups */
+          .review-form .form-group {
+              margin-bottom: 20px;
+          }
+
+          /* Labels */
+          .review-form label {
+              display: block;
+              margin-bottom: 8px;
+              font-weight: 500;
+              color: #ffcc00;
+              text-align:left;
+          }
+
+          /* Inputs, Select & Textarea */
+          .review-form input,
+          .review-form select,
+          .review-form textarea {
+              width: 100%;
+              padding: 12px 14px;
+              border-radius: 8px;
+              border: 1px solid #ddd;
+              font-size: 15px;
+              background: #fff;
+              transition: border-color 0.3s ease, box-shadow 0.3s ease;
+          }
+
+              /* Focus State */
+              .review-form input:focus,
+              .review-form select:focus,
+              .review-form textarea:focus {
+                  outline: none;
+                  border-color: #bfa76f;
+                  box-shadow: 0 0 0 3px rgba(191, 167, 111, 0.15);
+              }
+
+          /* Submit Button */
+          .review-form button {
+              width: 100%;
+              padding: 14px;
+              border: none;
+              border-radius: 8px;
+              background: #111;
+              color: #fff;
+              font-size: 16px;
+              cursor: pointer;
+              transition: background 0.3s ease, transform 0.2s ease;
+          }
+
+              .review-form button:hover {
+                  background: #ffcc00;
+                  transform: translateY(-2px);
+              }
+
+      /* Success Message */
+      .success-message {
+          display: none;
+          margin-top: 20px;
+          padding: 14px;
+          background: #0d5c7a;
+          color: #2e7d32;
+          border-radius: 8px;
+          text-align: center;
+          font-weight: 500;
+      }
+      .review-card {
+          background-color: #0d5c7a;
+          color:white;
+      }
+      .review-text{
+          color:white;
+      }
+      #review {
+          background-color: #eeda89;
+      }
+
+  </style>
+
+<body>
+  <header class="header">
+    <a href="index.html" class="logo-link">
+      <div class="logo">🐾Petrona.</div>
+    </a>
+    <nav>
+      <a href="#home" class="nav-btn">Home</a>
+      <a href="#breeds" class="nav-btn">Breeds</a>
+      <a href="#gallery" class="nav-btn">Gallery</a>
+      <a href="#blog" class="nav-btn">Blog</a>
+      <a href="#nutrition" class="nav-btn">Nutrition</a>
+      <a href="#services" class="nav-btn">Our Services</a>
+      <a href="#query" class="nav-btn">Query</a>
+      <a href="#review" class="nav-btn">Review</a>
+    </nav>
+  </header>
+  <section id="home" class="hero">
+
+    <!-- animated shapes -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+
+    <!-- paw animation -->
+    <div class="paw">🐾</div>
+    <div class="paw paw2">🐾</div>
+
+    <div class="content">
+      <h1>Puppies <br> Encyclopedia</h1>
+      <p>We care about your pets like family. Adoption, care & love.</p>
+
+      <div class="buttons">
+        <button class="btn yellow">
+          <a href="#breeds">Explore Breeds</a>
+        </button>
+        <button class="btn outline">Read More</button>
+      </div>
+    </div>
+
+    <!-- puppy image -->
+    <div class="image">
+      <img src="images/puppyimg4html.jfif" alt="Puppy">
+    </div>
+
+  </section>
+  <!-- Breeds Section -->
+  <section id="breeds" class="container py-5">
+    <h2 class="section-title text-center">Puppy Breeds by Country & Type</h2>
+
+    <!-- Filter Controls -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <label for="countryFilter" class="form-label fw-medium text-white mb-2">
+          <i class="fas fa-filter me-2"></i>Filter by Country
+        </label>
+        <div class="vip-gradient-border">
+          <select class="vip-gradient-select" id="countryFilter">
+            <option value="all">All Countries</option>
+            <option value="germany">Germany</option>
+            <option value="uk">United Kingdom</option>
+            <option value="france">France</option>
+            <option value="usa">United States</option>
+            <option value="japan">Japan</option>
+            <option value="australia">Australia</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <label for="typeFilter" class="form-label fw-semibold text-uppercase small mb-2" style="color:whitesmoke;">
+          <i class="fas fa-bone me-2"></i>Dog Breed Category
+        </label>
+        <div class="pet-select-container">
+          <select class="form-select pet-select" id="typeFilter">
+            <option value="all">🐾 All Dog Types</option>
+            <option value="working">🏗️ Working & Utility</option>
+            <option value="herding">🌾 Herding & Pastoral</option>
+            <option value="toy">🧸 Toy & Companion</option>
+            <option value="sporting">🎯 Sporting & Gundog</option>
+            <option value="hound">🔍 Hound & Scent</option>
+          </select>
+          <div class="pet-select-decoration">
+            <i class="fas fa-paw-print"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Status -->
+    <div class="vip-filter-status" id="filterStatus">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="mb-2">Active Filters:</h6>
+          <div class="vip-filter-tags" id="filterTags"></div>
+        </div>
+        <button class="vip-clear-all" id="clearFilters">
+          <i class="fas fa-times-circle"></i>
+          Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Breeds Grid -->
+    <div class="row g-4" id="breedsContainer">
+      <!-- Breed cards will be dynamically generated here -->
+    </div>
+  </section>
+  <!--gallary section-->
+
+  <!-- CLASSIC PROFESSIONAL HEADER -->
+
+  <div class="classic-header">
+    <h1 class="header-title">Puppies Encyclopedia</h1>
+    <p class="header-subtitle">We care about your pets like family, providing premium care, training, and nutrition
+      for your beloved companions.</p>
+  </div>
+
+
+
+
+
+  <!-- BEAUTIFUL BIG CAROUSEL -->
+  <div id="carouselExampleFade" class="carousel slide carousel-fade carousel-3d" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <video class="carousel-video" muted autoplay loop playsinline>
+          <source src="https://www.pexels.com/download/video/6588293/" type="video/mp4">
+        </video>
+        <div class="carousel-caption">
+          <h3>Premium Companions</h3>
+          <p>Discover the world's most beautiful and intelligent dog breeds</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://www.akc.org/wp-content/uploads/2018/06/finding-homes-for-puppies.jpg" class="d-block w-100"
+          alt="Dog 2">
+        <div class="carousel-caption">
+          <h3>Family Friendly</h3>
+          <p>Breeds that become cherished members of your family</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="https://i.pinimg.com/736x/f9/1b/64/f91b649e73c96b5efa5d87cab83c4c57.jpg" class="d-block w-100"
+          alt="Dog 3">
+        <div class="carousel-caption">
+          <h3>Intelligent Partners</h3>
+          <p>Highly trainable and loyal companions for life</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleFade" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#carouselExampleFade" data-bs-slide-to="2"></button>
+    </div>
+  </div>
+
+
+
+  <!-- CONTENT -->
+  <div class="page-wrap">
+    <!-- Page Head (Only title and description) -->
+    <div class="page-head">
+      <div>
+        <h1>🐕 Puppies Gallery</h1>
+        <p>"Tiny paws, big hearts"🐾
+          ~Discover beautiful dog breeds with detailed~ </p>
+      </div>
+    </div> <!-- Close page-head here -->
+
+    <!-- FILTERS SECTION - MOVED OUTSIDE -->
+    <div class="filters">
+      <div class="filter-group">
+        <input id="search" placeholder="🔍 Search breeds, origin...">
+      </div>
+      <div class="filter-group">
+        <select id="type">
+          <option value="all">🐶 All Types</option>
+          <option value="working">💼 Working</option>
+          <option value="toy">🧸 Toy</option>
+          <option value="sporting">⚽ Sporting</option>
+          <option value="train">🎓 Training</option>
+          <option value="aggressive">🛡️ Aggressive</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select id="size">
+          <option value="all">📏 All Sizes</option>
+          <option value="small">🐾 Small</option>
+          <option value="medium">⚖️ Medium</option>
+          <option value="large">🐻 Large</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <select id="country">
+          <option value="all">🌍 All Countries</option>
+          <option value="germany">🇩🇪 Germany</option>
+          <option value="scotland">🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland</option>
+          <option value="france">🇫🇷 France</option>
+          <option value="canada">🇨🇦 Canada</option>
+          <option value="russia">🇷🇺 Russia</option>
+          <option value="uk">🇬🇧 UK</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery" id="gallery"></section>
+  </div>
+
+  <!-- BEAUTIFUL AESTHETIC SIDE PANEL -->
+  <div class="backdrop" id="backdrop"></div>
+  <div class="side-panel" id="sidePanel">
+    <button class="close-btn" id="closePanel">✕</button>
+    <div class="panel-head">
+      <img id="panelImage" src="" alt="Dog Image">
+      <div class="panel-head-content">
+        <h5 id="panelBreed" class="mb-1"></h5>
+        <small id="panelOrigin" class="text-muted"></small>
+      </div>
+    </div>
+    <div class="panel-body">
+      <p><strong>Size:</strong> <span id="panelSize"></span></p>
+      <p><strong>Lifespan:</strong> <span id="panelLife"></span></p>
+      <p><strong>Temperament:</strong> <span id="panelTemp"></span></p>
+      <p><strong>Behavior:</strong> <span id="panelBehavior"></span></p>
+      <hr>
+      <p><strong>Diet:</strong> <span id="panelDiet"></span></p>
+      <p><strong>Training:</strong> <span id="panelTraining"></span></p>
+      <p><strong>Owner Tips:</strong> <span id="panelOwnerTips"></span></p>
+      <p><strong>Coat:</strong> <span id="panelCoat"></span></p>
+      <p><strong>Weight:</strong> <span id="panelWeight"></span></p>
+      <a id="viewFull" class="btn mt-2" target="_blank">View Full Profile</a>
+    </div>
+  </div>
+  </div>
+
+
+
+
+  <script>
+
+    /* =========================
+              BREED DATA
+       ========================= */
+    const breeds = [
+      {
+        id: 1,
+        name: "German Shepherd",
+        country: "germany",
+        type: "working",
+        description: "Intelligent, confident, and courageous working dog. Excellent for police, military, and service work.",
+        image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Intelligent", "Loyal", "Protective"]
+      },
+      {
+        id: 2,
+        name: "Golden Retriever",
+        country: "uk",
+        type: "sporting",
+        description: "Friendly, intelligent, and devoted family companion. Excellent retrieving abilities and gentle temperament.",
+        image: "https://images.unsplash.com/photo-1591160690555-5debfba289f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Friendly", "Intelligent", "Family"]
+      },
+      {
+        id: 3,
+        name: "French Bulldog",
+        country: "france",
+        type: "toy",
+        description: "Adaptable, playful, and smart companion. Perfect for apartment living with minimal exercise needs.",
+        image: "https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Affectionate", "Playful", "Adaptable"]
+      },
+      {
+        id: 4,
+        name: "Border Collie",
+        country: "uk",
+        type: "herding",
+        description: "Highly intelligent and energetic herding breed. Considered the most intelligent dog breed.",
+        image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Intelligent", "Energetic", "Herding"]
+      },
+      {
+        id: 5,
+        name: "Labrador Retriever",
+        country: "canada",
+        type: "sporting",
+        description: "America's most popular breed for 30+ years. Friendly, outgoing, and high-spirited.",
+        image: "puppy1.jpg",
+        tags: ["Friendly", "Active", "Outgoing"]
+      },
+      {
+        id: 6,
+        name: "Poodle",
+        country: "france",
+        type: "working",
+        description: "Highly intelligent and athletic breed. Comes in three sizes: standard, miniature, and toy.",
+        image: "https://images.unsplash.com/photo-1591160690555-5debfba289f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Intelligent", "Active", "Hypoallergenic"]
+      },
+      {
+        id: 7,
+        name: "Beagle",
+        country: "uk",
+        type: "hound",
+        description: "Friendly, curious, and merry scent hound. Excellent tracking abilities and great with families.",
+        image: "https://images.unsplash.com/photo-1590419690008-905895e8fe0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Friendly", "Curious", "Merry"]
+      },
+      {
+        id: 8,
+        name: "Rottweiler",
+        country: "germany",
+        type: "working",
+        description: "Confident, courageous, and calm guardian. Originally bred to drive cattle to market.",
+        image: "https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Confident", "Courageous", "Calm"]
+      },
+      {
+        id: 9,
+        name: "Yorkshire Terrier",
+        country: "uk",
+        type: "toy",
+        description: "Bold, confident, and inquisitive toy breed. Famous for their long, silky coats.",
+        image: "https://images.unsplash.com/photo-1593134257782-e89567b7718a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Bold", "Confident", "Toy"]
+      },
+      {
+        id: 10,
+        name: "Boxer",
+        country: "germany",
+        type: "working",
+        description: "Playful, energetic, and bright working breed. Excellent with children and protective of family.",
+        image: "https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+        tags: ["Playful", "Energetic", "Bright"]
+      },
+      {
+        id: 11,
+        name: "Dachshund",
+        country: "germany",
+        type: "hound",
+        description: "Clever, lively, and courageous scent hound. Originally bred to hunt badgers.",
+        image: "puppy2.jpg",
+        tags: ["Clever", "Lively", "Courageous"]
+      },
+      {
+        id: 12,
+        name: "Australian Shepherd",
+        country: "usa",
+        type: "herding",
+        description: "Intelligent, work-oriented, and energetic herding dog. Excellent agility and obedience competitor.",
+        image: "puppy3.jpg",
+        tags: ["Intelligent", "Energetic", "Herding"]
+      }
+    ];
+
+
+
+    /* =========================
+       MAPPINGS
+    ========================= */
+    const countryNames = {
+      germany: "🇩🇪 Germany",
+      uk: "🇬🇧 United Kingdom",
+      france: "🇫🇷 France",
+      usa: "🇺🇸 United States",
+      canada: "🇨🇦 Canada"
+    };
+
+    const typeNames = {
+      working: "🔧 Working Dogs",
+      herding: "🐑 Herding Dogs",
+      toy: "🎀 Toy Dogs",
+      sporting: "🏃 Sporting Dogs",
+      hound: "👃 Hound Dogs"
+    };
+
+
+    /* =========================
+       DOM ELEMENTS (SAFE)
+    ========================= */
+    const countryFilter = document.getElementById("countryFilter");
+    const typeFilter = document.getElementById("typeFilter");
+    const breedsContainer = document.getElementById("breedsContainer");
+    const filterStatus = document.getElementById("filterStatus");
+    const filterTags = document.getElementById("filterTags");
+    const clearFiltersBtn = document.getElementById("clearFilters");
+
+    /* =========================
+       STATE
+    ========================= */
+    let currentFilters = {
+      country: "all",
+      type: "all"
+    };
+
+    /* =========================
+       RENDER BREEDS
+    ========================= */
+    function renderBreeds(list = breeds) {
+      if (!breedsContainer) return;
+      breedsContainer.innerHTML = "";
+
+      if (list.length === 0) {
+        breedsContainer.innerHTML = `
+      <div class="col-12 text-center">
+        <h4>No breeds found</h4>
+      </div>`;
+        return;
+      }
+
+      list.forEach(breed => {
+        const country = countryNames[breed.country] || breed.country;
+        const type = typeNames[breed.type] || breed.type;
+
+        breedsContainer.innerHTML += `
+      <div class="col-md-6 col-lg-4">
+        <div class="card h-100 shadow">
+          <img src="${breed.image}" class="card-img-top" style="height:220px;object-fit:cover">
+          <div class="card-body">
+            <h5>${breed.name}</h5>
+            <p>${breed.description}</p>
+            <span class="badge bg-warning text-dark">${country}</span>
+            <span class="badge bg-info">${type}</span>
+          </div>
+        </div>
+      </div>
+    `;
+      });
+
+      /*gallary java*/
+    }
+    // Your existing JavaScript code remains exactly the same
+    const BREEDS = [
+      {
+        id: 'dog-1',
+        breed: 'Labrador Retriever',
+        country: 'Canada',
+        group: 'Sporting',
+        size: 'Large',
+        lifespan: '9–13 years',
+        temperament: 'Loyal, Friendly, Outgoing',
+        behavior: 'Highly trainable, loves water',
+        img: 'https://i.pinimg.com/736x/f9/1b/64/f91b649e73c96b5efa5d87cab83c4c57.jpg',
+        profile: 'profile.html',
+        diet: 'High-protein dog food',
+        training: 'Obedience training recommended',
+        ownerTips: 'Great with kids, loves playing fetch',
+        coat: 'Short, dense',
+        weight: '25–36 kg',
+        characteristics: 'Energetic, Social, Intelligent'
+      },
+      {
+        id: 'dog-2',
+        breed: 'Poodle',
+        country: 'France',
+        group: 'toy',
+        size: 'Medium',
+        lifespan: '10–12 years',
+        temperament: 'Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://hips.hearstapps.com/hmg-prod/images/poodle-strolling-through-the-park-on-the-grass-royalty-free-image-1752091328.pjpeg?crop=0.573xw:0.860xh;0.226xw,0.124xh',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Loves swimming and running',
+        coat: 'Medium, wavy',
+        weight: '25–34 kg',
+        characteristics: 'Curly-haired, hypoallergenic, energetic'
+      },
+      {
+        id: 'dog-3',
+        breed: 'Samoyed',
+        origin: 'Russia',
+        country: 'Russia',
+        group: 'toy',
+        size: 'Large',
+        lifespan: '9–16 years',
+        temperament: 'Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://i.pinimg.com/736x/29/f9/4a/29f94ac6ddb4b742c736df46c4c4a152.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Loves swimming and running',
+        coat: 'Medium, wavy',
+        weight: '25–34 kg',
+        characteristics: 'Super-fluffy, requires upkeep, great for cuddling'
+      },
+      {
+        id: 'dog-4',
+        breed: 'Siberian Husky',
+        origin: 'Russia',
+        country: 'Russia',
+        group: 'sporting',
+        size: 'Medium',
+        lifespan: '10–12 years',
+        temperament: 'Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://i.pinimg.com/736x/2b/14/45/2b1445734e6aac46e8f31b7cfcdd2e56.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Loves swimming and running',
+        coat: 'Medium, wavy',
+        weight: '25–34 kg',
+        characteristics: 'Loyal, striking appearance, ice-colored eyes'
+      },
+      {
+        id: 'dog-5',
+        breed: 'Pomeranian',
+        origin: 'Germany',
+        country: 'Germany',
+        group: 'toy',
+        size: 'Small',
+        lifespan: '12-16 years',
+        temperament: 'Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://i.pinimg.com/1200x/ed/e1/fa/ede1fa0054ac6a190eea71293c8e824e.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Loves swimming and running',
+        coat: 'Medium, wavy',
+        weight: '7-10 kg',
+        characteristics: 'Small but sturdy, long fluffy coat, attentive'
+      },
+      {
+        id: 'dog-6',
+        breed: 'Golden Retriever',
+        origin: 'UK',
+        country: 'UK',
+        group: 'train',
+        size: 'Medium',
+        lifespan: '10–12 years',
+        temperament: 'Sharp minded, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://www.psychologyjunkie.com/wp-content/uploads/2015/11/ESFJ-Labrador-Retriever.webp',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Loves swimming and running',
+        coat: 'Medium, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-7',
+        breed: 'English Bulldog',
+        origin: 'UK',
+        country: 'UK',
+        group: 'train',
+        size: 'Large',
+        lifespan: '10–12 years',
+        temperament: 'Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://www.petlandtexas.com/wp-content/uploads/2019/06/Petland_Florida_English_Bulldogs_Playing.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Loves swimming and running',
+        coat: 'Bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-8',
+        breed: 'Collie',
+        origin: 'Scotland',
+        country: 'Scotland',
+        group: 'toy',
+        size: 'Medium',
+        lifespan: '13-15 years',
+        temperament: 'Good natured, Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://www.psychologyjunkie.com/wp-content/uploads/2015/11/ENFJ-collie.webp',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'Protective, loves swimming and running',
+        coat: 'Bold, wavy',
+        weight: '6-10 pounds'
+      },
+      {
+        id: 'dog-9',
+        breed: 'Dalmatian',
+        origin: 'germany',
+        size: 'large',
+        group: 'train',
+        lifespan: '18–12 years',
+        temperament: 'dominant,energetic, Intelligent',
+        behavior: 'fighter dog, obedient',
+        img: 'https://www.psychologyjunkie.com/wp-content/uploads/2015/11/ESTP-Dalmatian.webp',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'traned high protecter  and fast running',
+        coat: 'black, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-10',
+        breed: ' Rhodesian Ridgeback',
+        origin: 'Scotland',
+        size: 'Medium',
+        group: 'aggressive',
+        lifespan: '10–12 years',
+        temperament: 'Friendly, Intelligent',
+        behavior: 'Family dog, obedient',
+        img: 'https://cdn.greenfieldpuppies.com/wp-content/uploads/2019/02/Rhodesian-Ridgeback-puppy-1.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'fearless,strong-willes,leadership dog',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-11',
+        breed: 'Akita Pedigrees',
+        origin: 'uk',
+        size: 'large',
+        group: 'aggressive',
+        lifespan: '10–12 years',
+        temperament: 'DOMINAENT TRAINED, Intelligent SHARP MINDED',
+        behavior: 'ARMY dog, obedient HIGHLY PROTECTIVE',
+        img: 'http://akitapedigree.com/pics/medium/9352/med_5f8c2a91bf0ea.jpeg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: ' It was originally bred as a hunting dog, known for its courage, strength, and loyalty',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-12',
+        breed: 'Australian Shepherd Pedigrees',
+        origin: 'russia',
+        size: 'large',
+        group: 'train',
+        lifespan: '10–15 years',
+        temperament: ' intelligence, agility, and versatility,',
+        behavior: 'Family dog, obedient',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRENe4yKc6g__ozr7_uPPPARyuUekxHVyeN-g&s',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: ' intelligence, agility, and versatility,',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-13',
+        breed: 'Doberman Pinscher Pedigrees',
+        origin: 'Scotland',
+        size: 'large',
+        group: 'aggressive',
+        lifespan: '9–12 years',
+        temperament: 'Doberman Pinschers, or just simply "Dobermans',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.perfectpedigreethailand.com/uploads/5/2/5/4/52548193/doberman-p_1_orig.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-14',
+        breed: 'Silky Terrier Pedigrees',
+        origin: 'Scotland',
+        size: 'small',
+        group: 'toy',
+        lifespan: '9–12 years',
+        temperament: 'Silky Terrier pedigrees for breeders, organizations, and enthusiasts',
+        behavior: 'soft breeds family dog ,obedient .',
+        img: 'https://image.petmd.com/files/inline-images/silky-terrier-2.jpg?VersionId=00TE7TNxcdpkBQmzk5_A0NriyM9Smr0P',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'intelligence, agility, and versatility',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-15',
+        breed: 'American Eskimo Dog',
+        origin: 'canada',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '9–12 years',
+        temperament: 'American Eskimo Dogs, or just simply "Eskies',
+        behavior: '  always alert and friendly, though a bit conservative when making new friends..',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/American-Eskimo-Dog-standing-in-the-grass-in-bright-sunlight.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'undertrained ',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: ' bold and agile gait',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-16',
+        breed: 'Alaskan Klee Kai Pedigrees',
+        origin: 'Scotland',
+        size: 'medium',
+        group: 'working',
+        lifespan: '9–12 years',
+        temperament: 'Alaskan Klee Kai, or just simply "Klee Kais',
+        behavior: ' alert, energetic, and curious, yet reserved with unfamiliar people and situations. .',
+        img: 'https://i.pinimg.com/originals/31/3d/d8/313dd8f7c6fe6e13dbdb1917d092117b.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-17',
+        breed: 'Afghan Hound',
+        origin: 'germany',
+        size: 'large',
+        group: 'working',
+        lifespan: '9–12 years',
+        temperament: 'Afghan Hounds, or just simply "Afghans',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://i.pinimg.com/originals/59/7f/92/597f92ccde8403c5d50d3ae6ec8678eb.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-18',
+        breed: 'American Bulldog Pedigrees',
+        origin: 'canada',
+        size: 'large',
+        group: 'aggressive',
+        lifespan: '9–12 years',
+        temperament: 'Doberman Pinschers, or just simply "Dobermans',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://dogtime.com/wp-content/uploads/sites/12/2023/12/2C165953-DB89-4028-98C1-5BA020E22241.jpeg?w=1024',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-19',
+        breed: 'American Hairless Terrier',
+        origin: 'uk',
+        size: 'small',
+        group: 'aggressive',
+        lifespan: '9–12 years',
+        temperament: 'American Hairless Terriers, or just simply "Hairless Terriers',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://image.petmd.com/files/inline-images/american-hairless-terrier-4.jpg?VersionId=SXdry77ihP.CNs2or.QMhkmXmUe0.amm',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-20',
+        breed: 'Barbet',
+        origin: 'france',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '9–12 years',
+        temperament: 'Barbets, or just simply "Barbets',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Barbet-standing-in-the-snow.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-21',
+        breed: 'Azawakh',
+        origin: 'uk',
+        size: 'medium',
+        group: 'train',
+        lifespan: '9–12 years',
+        temperament: 'Azawakhs, or just simply "Azawakhs',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.dogbreedslist.info/uploads/dog-pictures/azawakh-3.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-22',
+        breed: 'Australian Shepherd',
+        origin: 'russia',
+        size: 'medium',
+        group: 'sporting',
+        lifespan: '9–12 years',
+        temperament: 'Australian Shepherds, or just simply "Australian Shepherds',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Australian-Shepherd.1.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: ' brainy, tireless, and trainable partner for work or sport',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-24',
+        breed: 'Australian Terrier',
+        origin: 'germany',
+        size: 'small',
+        group: 'toy',
+        lifespan: '9–12 years',
+        temperament: 'Australian Terriers, or just simply "Australian Terriers',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Australian-Terrier-standing-in-the-garden.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-25',
+        breed: 'Appenzeller Sennenhund',
+        origin: 'france',
+        size: 'small',
+        group: 'working',
+        lifespan: '9–12 years',
+        temperament: 'Appenzeller Sennenhunds, or just simply "Appenzeller Sennenhunds',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/AdobeStock_11176134.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-26',
+        breed: 'Australian Stumpy Tail Cattle Dog',
+        origin: 'canada',
+        size: 'large',
+        group: 'aggressive',
+        lifespan: '9–12 years',
+        temperament: 'Australian Stumpy Tail Cattle Dogs, or just simply "Australian Stumpy Tail Cattle Dogs',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2018/07/Stumpy-tail-puppy.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-27',
+        breed: 'Barbado da Terceira',
+        origin: 'canada',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '9–12 years',
+        temperament: 'barbado Terriers, or just simply "Hairless Terriers',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2021/02/Barbado-da-Terceira-standing-backyard.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-28',
+        breed: 'Basenji',
+        origin: 'russia',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '9–12 years',
+        temperament: 'basenji Terriers, or just simply "Basenji Terriers',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Basenji-running-through-a-field.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-29',
+        breed: 'Basset Fauve de Bretagne',
+        origin: 'russia',
+        size: 'medium',
+        group: 'working',
+        lifespan: '1–12 years',
+        temperament: 'Basset Fauve de Bretagne , or just simply " Basset Fauve de Bretagne',
+        behavior: ' Smart, courageous and determined.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/AdobeStock_23183639.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-30',
+        breed: 'Belgian Laekenois',
+        origin: 'germany',
+        size: 'small',
+        group: 'aggressive',
+        lifespan: '1-16 years',
+        temperament: 'Belgian Laekenois Terriers, or just simply " Belgian Laekenois Terriers',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgtZVGALDfejJXsQUTPbY3waMSjT9JZ0Yh-Q&s',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'rought Strong, agile and full of life,',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-31',
+        breed: 'Bichon Frise',
+        origin: 'canada',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '1–6 years',
+        temperament: 'Bichon Frise Terriers, or just simply "Bichon Frise Terriers',
+        behavior: 'irresistible canine comedians have relied on charm, beauty, and intelligence .',
+        img: 'https://images.fineartamerica.com/images-medium-large-5/bichon-frise-puppy-jean-michel-labat.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: ' Bichons train nicely and enjoy performing for their loved ones.',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-32',
+        breed: 'Biewer Terrier',
+        origin: 'france',
+        size: 'small',
+        group: 'working',
+        lifespan: '1-8 years',
+        temperament: 'Biewer Terriers, or just simply "Biewer Terriers',
+        behavior: 'Excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Biewer-Terrier-standing-on-a-white-background1.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-33',
+        breed: 'Black Russian Terrier',
+        origin: 'russia',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '9–12 years',
+        temperament: 'black russian Terriers, or just simply "Black Russian Terriers',
+        behavior: ' extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.puppiezo.com/wp-content/uploads/2025/04/BLACK-RUSSIAN-TERRIER-4-768x679.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'family dog intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-34',
+        breed: 'Boston Terrier',
+        origin: ' uk',
+        size: 'large',
+        group: 'train',
+        lifespan: '1-7 years',
+        temperament: 'Boston Terrier, or just simply "Boston Terriers',
+        behavior: ' intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrtV_8LLtmxo6GBFK0qpLbTD1QBpc1e2jf3Q&s.',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'family dog protective, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-35',
+        breed: 'Border Collie',
+        origin: 'france',
+        size: 'large',
+        group: 'working',
+        lifespan: '9–12 years',
+        temperament: 'Border Collie, or just simply "Border Collie',
+        behavior: 'a highly intelligent, alert, and extremely loyal breed that makes an excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Border-Collie-On-White-01.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-36',
+        breed: 'Boxer Terrier',
+        origin: 'uk',
+        size: 'large',
+        group: 'aggressive',
+        lifespan: '1-10years',
+        temperament: 'Boxer Terriers, or just simply "Boxer Terriers',
+        behavior: ' Loyalty, affection, intelligence, work ethic, and good looksExcellent guard dog and family companion.',
+        img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIgWfLjOJ31SWgUyJhroPD7ExU5Xk3Tj7hTg&s',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'dominate  highly intelligent, alert, and extremely loyal breed ',
+        coat: 'black, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-37',
+        breed: 'Brussels Griffon',
+        origin: 'uk',
+        size: 'medium',
+        group: 'working',
+        lifespan: '1-8 years',
+        temperament: ' Brussels Griffon, or just simply "Brussels Griffon',
+        behavior: 'Excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Brussels-Griffon-sitting-outdoors.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-38',
+        breed: 'Bullmastiff',
+        origin: 'germany',
+        size: 'medium',
+        group: 'aggressive',
+        lifespan: '1-15 years',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Brussels-Griffon-sitting-outdoors.jpg',
+        temperament: 'Bullmastiff, or just simply "Bullmastiff',
+        behavior: 'Fearless at work, docile at home, the Bullmastiff is a large, muscular guarder Excellent guard dog and family companion.',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-39',
+        breed: 'Calupoh',
+        origin: 'germany',
+        size: 'large',
+        group: 'train',
+        lifespan: '1-8 years',
+        temperament: 'Calupoh, or just simply "Calupoh',
+        behavior: ' The Calupoh is a versatile and loyal breed with a dependable temperment.Excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2025/02/Calupoh-standing-outdoors.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-40',
+        breed: 'Cavalier King Charles Spaniel',
+        origin: 'russia',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '1-11years',
+        temperament: 'Cavalier King Charles Spaniel, or just simply "Cavalier King Charles Spaniel',
+        behavior: ' athleticism of a sporting spaniel Excellent guard dog and family companion.',
+        img: 'https://www.akc.org/wp-content/uploads/2017/11/Cavalier-King-Charles-Spaniel-standing-in-the-grass.jpg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+      {
+        id: 'dog-41',
+        breed: 'Charles Spaniel',
+        origin: 'canada',
+        size: 'small',
+        group: 'sporting',
+        lifespan: '1-11years',
+        temperament: 'Cavalier King Charles Spaniel, or just simply "Cavalier King Charles Spaniel',
+        behavior: ' athleticism of a sporting spaniel Excellent guard dog and family companion.',
+        img: 'https://www.yarrah.com/media/45/c9/3f/1646918366/yarrah-what-can-a-pup-eat-and-drink-tips-on-the-right-food-for-pups.jpeg',
+        profile: 'profile.html',
+        diet: 'Balanced dog food',
+        training: 'Consistent obedience training',
+        ownerTips: 'a highly intelligent, alert, and extremely loyal breed  and running',
+        coat: 'bold, wavy',
+        weight: '25–34 kg'
+      },
+
+    ];
+
+
+
+    function renderGallery() {
+      const searchInput = $('#search');
+      const typeFilter = $('#type');
+      const sizeFilter = $('#size');
+      const countryFilter = $('#country');
+
+      function updateGallery() {
+        const searchText = searchInput.val().toLowerCase();
+        const typeValue = typeFilter.val();
+        const sizeValue = sizeFilter.val();
+        const countryValue = countryFilter.val();
+
+        $('#gallery').empty();
+
+        BREEDS.forEach(dog => {
+          const breedMatch = dog.breed.toLowerCase().includes(searchText);
+          const typeMatch = typeValue === 'all' || (dog.group || '').toLowerCase() === typeValue;
+          const sizeMatch = sizeValue === 'all' || dog.size.toLowerCase() === sizeValue;
+          const countryMatch =
+            countryValue === 'all' ||
+            (dog.origin || dog.country || '').toLowerCase() === countryValue;
+
+          if (breedMatch && typeMatch && sizeMatch && countryMatch) {
+            $('#gallery').append(`
+                            <div class="gallery-card" data-id="${dog.id}">
+                                <img src="${dog.img}" alt="${dog.breed}">
+                                <div class="card-body">
+                                    <h5>${dog.breed}</h5>
+                                    <div class="meta">${dog.origin || dog.country} • ${dog.size}</div>
+                                </div>
+                            </div>
+                        `);
+          }
+        });
+
+        // Add click handlers for gallery cards
+        $('#gallery').on('click', '.gallery-card', function () {
+
+          const id = $(this).data('id');
+          const dog = BREEDS.find(d => d.id === id);
+          if (!dog) return;
+
+          // Update panel content
+          $('#panelImage').attr('src', dog.img);
+          $('#panelBreed').text(dog.breed);
+          $('#panelOrigin').text(dog.origin || dog.country);
+          $('#panelSize').text(dog.size);
+          $('#panelLife').text(dog.lifespan);
+          $('#panelTemp').text(dog.temperament);
+          $('#panelBehavior').text(dog.behavior);
+          $('#panelDiet').text(dog.diet);
+          $('#panelTraining').text(dog.training);
+          $('#panelOwnerTips').text(dog.ownerTips);
+          $('#panelCoat').text(dog.coat);
+          $('#panelWeight').text(dog.weight);
+          $('#viewFull').attr('href', dog.profile);
+
+          // Show panel
+          $('#backdrop').addClass('show');
+          $('#sidePanel').addClass('open');
+        });
+      }
+
+      // Event listeners
+      searchInput.on('input', updateGallery);
+      typeFilter.on('change', updateGallery);
+      sizeFilter.on('change', updateGallery);
+      countryFilter.on('change', updateGallery);
+
+      // Close panel
+      $('#closePanel, #backdrop').on('click', function () {
+        $('#sidePanel').removeClass('open');
+        setTimeout(() => {
+          $('#backdrop').removeClass('show');
+        }, 300);
+      });
+
+      // Initial render
+      updateGallery();
+    }
+
+    $(document).ready(function () {
+      renderGallery();
+
+      // Initialize carousel with autoplay
+      $('#carouselExampleFade').carousel({
+        interval: 5000,
+        wrap: true,
+        pause: 'hover'
+      });
+
+      // Add keyboard navigation
+      $(document).on('keydown', function (e) {
+        if (e.key === 'ArrowLeft') {
+          $('#carouselExampleFade').carousel('prev');
+        } else if (e.key === 'ArrowRight') {
+          $('#carouselExampleFade').carousel('next');
+        } else if (e.key === 'Escape' && $('#sidePanel').hasClass('open')) {
+          $('#sidePanel').removeClass('open');
+          $('#backdrop').removeClass('show');
+        }
+      });
+    });
+
+
+
+    /* =========================
+       FILTER LOGIC
+    ========================= */
+    function filterBreeds() {
+      return breeds.filter(breed => {
+        return (
+          (currentFilters.country === "all" || breed.country === currentFilters.country) &&
+          (currentFilters.type === "all" || breed.type === currentFilters.type)
+        );
+      });
+    }
+
+    /* =========================
+       FILTER TAG UI
+    ========================= */
+    function updateFilterDisplay() {
+      if (!filterTags || !filterStatus) return;
+      filterTags.innerHTML = "";
+      let active = false;
+
+      if (currentFilters.country !== "all") {
+        const tag = document.createElement("div");
+        tag.className = "vip-filter-tag";
+        tag.innerHTML = `
+      ${countryFilter.options[countryFilter.selectedIndex].text}
+      <span style="cursor:pointer" onclick="removeFilter('country')">✖</span>
+    `;
+        filterTags.appendChild(tag);
+        active = true;
+      }
+
+      if (currentFilters.type !== "all") {
+        const tag = document.createElement("div");
+        tag.className = "vip-filter-tag";
+        tag.innerHTML = `
+      ${typeFilter.options[typeFilter.selectedIndex].text}
+      <span style="cursor:pointer" onclick="removeFilter('type')">✖</span>
+    `;
+        filterTags.appendChild(tag);
+        active = true;
+      }
+
+      filterStatus.classList.toggle("active", active);
+    }
+
+    /* =========================
+       REMOVE FILTER
+    ========================= */
+    window.removeFilter = function (type) {
+      if (type === "country") {
+        currentFilters.country = "all";
+        countryFilter.value = "all";
+      }
+      if (type === "type") {
+        currentFilters.type = "all";
+        typeFilter.value = "all";
+      }
+      renderBreeds(filterBreeds());
+      updateFilterDisplay();
+    };
+
+    /* =========================
+       EVENTS
+    ========================= */
+    countryFilter.addEventListener("change", () => {
+      currentFilters.country = countryFilter.value;
+      renderBreeds(filterBreeds());
+      updateFilterDisplay();
+    });
+
+    typeFilter.addEventListener("change", () => {
+      currentFilters.type = typeFilter.value;
+      renderBreeds(filterBreeds());
+      updateFilterDisplay();
+    });
+
+    clearFiltersBtn.addEventListener("click", () => {
+      currentFilters.country = "all";
+      currentFilters.type = "all";
+      countryFilter.value = "all";
+      typeFilter.value = "all";
+      renderBreeds(breeds);
+      updateFilterDisplay();
+    });
+    function renderBreeds(list = breeds) {
+      breedsContainer.innerHTML = "";
+
+      if (list.length === 0) {
+        breedsContainer.innerHTML = `
+      <div class="col-12">
+        <div class="vip-no-results">
+          <i class="fas fa-dog"></i>
+          <h4>No breeds found</h4>
+        </div>
+      </div>`;
+        return;
+      }
+
+      list.forEach(breed => {
+        const country = countryNames[breed.country] || breed.country;
+        const type = typeNames[breed.type] || breed.type;
+
+        breedsContainer.innerHTML += `
+      <div class="col-md-6 col-lg-4">
+        <div class="vip-breed-card">
+
+          <div class="vip-breed-badge">${type}</div>
+
+          <img src="${breed.image}" class="vip-breed-image">
+
+          <div class="vip-breed-content">
+
+            <h3 class="vip-breed-name">
+              <i class="fas fa-paw"></i> ${breed.name}
+            </h3>
+
+            <div class="vip-breed-origin">
+              <i class="fas fa-map-marker-alt"></i> ${country}
+            </div>
+
+            <p class="vip-breed-description">
+              ${breed.description}
+            </p>
+
+            <div class="vip-breed-tags">
+              <span class="vip-tag vip-tag-country">
+                <i class="fas fa-flag"></i> ${country}
+              </span>
+              <span class="vip-tag vip-tag-type">
+                <i class="fas fa-dog"></i> ${type}
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    `;
+      });
+    }
+
+
+    /* =========================
+       INIT
+    ========================= */
+    renderBreeds();
+    updateFilterDisplay();
+    const sections = document.querySelectorAll("section[id]");
+    const navLinks = document.querySelectorAll(".nav-btn");
+
+    window.addEventListener("scroll", () => {
+      let scrollY = window.pageYOffset;
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.offsetHeight;
+        const sectionId = section.getAttribute("id");
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          navLinks.forEach(link => link.classList.remove("active"));
+          document.querySelector(`.nav-btn[href="#${sectionId}"]`)?.classList.add("active");
+        }
+      });
+    });
+    /*------------------ blog----------------*/
+    document.addEventListener('DOMContentLoaded', function () {
+      const carousel = document.getElementById('carousel');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const dotsContainer = document.getElementById('dotsContainer');
+      const currentSlideSpan = document.getElementById('currentSlide');
+      const totalSlidesSpan = document.getElementById('totalSlides');
+
+      // Calculate number of slides based on screen width
+      let slidesPerView = 3;
+      if (window.innerWidth <= 1024) slidesPerView = 2;
+      if (window.innerWidth <= 768) slidesPerView = 1;
+
+      const cards = document.querySelectorAll('.blog-card');
+      const totalCards = cards.length;
+      const totalSlides = Math.ceil(totalCards / slidesPerView);
+      let currentSlideIndex = 0;
+
+      totalSlidesSpan.textContent = totalSlides;
+
+      // Create dots for carousel
+      for (let i = 0; i < totalSlides; i++) {
+        const dot = document.createElement('div');
+        dot.classList.add('dot');
+        if (i === 0) dot.classList.add('active');
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      }
+
+      // Function to update carousel position
+      function updateCarousel() {
+        const cardWidth = cards[0].offsetWidth + 20; // including margin
+        const translateX = -currentSlideIndex * (cardWidth * slidesPerView);
+        carousel.style.transform = `translateX(${translateX}px)`;
+
+        // Update active dot
+        document.querySelectorAll('.dot').forEach((dot, index) => {
+          dot.classList.toggle('active', index === currentSlideIndex);
+        });
+
+        // Update counter
+        currentSlideSpan.textContent = currentSlideIndex + 1;
+
+        // Update button states
+        prevBtn.disabled = currentSlideIndex === 0;
+        nextBtn.disabled = currentSlideIndex === totalSlides - 1;
+      }
+
+      // Function to go to specific slide
+      function goToSlide(slideIndex) {
+        if (slideIndex >= 0 && slideIndex < totalSlides) {
+          currentSlideIndex = slideIndex;
+          updateCarousel();
+        }
+      }
+
+      // Next button click
+      nextBtn.addEventListener('click', () => {
+        if (currentSlideIndex < totalSlides - 1) {
+          currentSlideIndex++;
+          updateCarousel();
+        }
+      });
+
+      // Previous button click
+      prevBtn.addEventListener('click', () => {
+        if (currentSlideIndex > 0) {
+          currentSlideIndex--;
+          updateCarousel();
+        }
+      });
+
+      // Recalculate on window resize
+      window.addEventListener('resize', function () {
+        // Update slides per view based on screen width
+        slidesPerView = 3;
+        if (window.innerWidth <= 1024) slidesPerView = 2;
+        if (window.innerWidth <= 768) slidesPerView = 1;
+
+        // Recalculate total slides
+        const newTotalSlides = Math.ceil(totalCards / slidesPerView);
+
+        // Update dots if needed
+        if (newTotalSlides !== totalSlides) {
+          dotsContainer.innerHTML = '';
+          for (let i = 0; i < newTotalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+          }
+          totalSlidesSpan.textContent = newTotalSlides;
+        }
+
+        // Reset to first slide on resize
+        currentSlideIndex = 0;
+        updateCarousel();
+      });
+
+      // Initialize carousel
+      updateCarousel();
+
+      // Auto-advance carousel every 5 seconds
+      let autoSlideInterval = setInterval(() => {
+        if (currentSlideIndex < totalSlides - 1) {
+          currentSlideIndex++;
+        } else {
+          currentSlideIndex = 0;
+        }
+        updateCarousel();
+      }, 5000);
+
+      // Pause auto-slide on hover
+      carousel.addEventListener('mouseenter', () => {
+        clearInterval(autoSlideInterval);
+      });
+
+      carousel.addEventListener('mouseleave', () => {
+        autoSlideInterval = setInterval(() => {
+          if (currentSlideIndex < totalSlides - 1) {
+            currentSlideIndex++;
+          } else {
+            currentSlideIndex = 0;
+          }
+          updateCarousel();
+        }, 5000);
+      });
+    });
+    /*----------------services------------------*/
+    /*-----------services------------------*/
+    // Enhanced JavaScript for Luxury Cards
+    document.addEventListener('DOMContentLoaded', () => {
+      const cards = document.querySelectorAll('.service-card-luxury');
+      const form = document.getElementById('queryFormLuxury');
+      const answerBox = document.getElementById('answerBoxLuxury');
+      const answerText = document.getElementById('answerTextLuxury');
+
+      // Initialize cards with staggered entrance
+      cards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(40px) scale(0.95)';
+
+        setTimeout(() => {
+          card.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+          card.style.opacity = '1';
+          card.style.transform = 'translateY(0) scale(1)';
+        }, 150 + (index * 100));
+
+        // Add click sound effect simulation
+        card.addEventListener('click', () => {
+          card.style.transform = 'scale(0.98)';
+          setTimeout(() => {
+            card.style.transform = '';
+          }, 150);
+        });
+      });
+
+      // Parallax effect for cards
+      window.addEventListener('mousemove', (e) => {
+        const x = (e.clientX / window.innerWidth) - 0.5;
+        const y = (e.clientY / window.innerHeight) - 0.5;
+
+        cards.forEach((card, index) => {
+          const depth = (index % 4) + 1;
+          const rotation = index % 2 === 0 ? 1 : -1;
+
+          card.style.transform = `
+                        translateY(${y * depth * -15}px)
+                        translateX(${x * depth * 10 * rotation}px)
+                        rotate(${x * 0.5 * rotation}deg)
+                    `;
+        });
+      });
+
+      // Reset cards when mouse leaves window
+      window.addEventListener('mouseleave', () => {
+        cards.forEach(card => {
+          card.style.transform = '';
+        });
+      });
+
+      // Enhanced form submission
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        const question = document.getElementById('questionLuxury').value.trim().toLowerCase();
+
+        if (question.length < 5) {
+          answerText.textContent = "Please provide more details about your puppy's needs for personalized advice! 🐾";
+          answerBox.style.display = 'block';
+          answerBox.style.animation = 'fadeIn 0.5s ease';
+          return;
+        }
+
+        // Premium responses
+        let reply = "Thank you for your inquiry! Our expert team will provide personalized guidance tailored to your puppy's unique needs. Expect a detailed response within 24 hours. 🏆";
+
+        if (question.includes('food') || question.includes('eat') || question.includes('nutrition')) {
+          reply = "For optimal nutrition, we recommend premium puppy food with high-quality protein, balanced omega fatty acids, and essential vitamins. Schedule a consultation for a personalized meal plan including portion control and supplement recommendations. 🥩";
+        } else if (question.includes('train') || question.includes('behavior') || question.includes('obedience')) {
+          reply = "Our positive reinforcement training programs are tailored to your puppy's temperament. We recommend starting with basic commands, crate training, and socialization exercises. Book a session for custom behavioral solutions. 🎯";
+        } else if (question.includes('health') || question.includes('vaccin') || question.includes('sick')) {
+          reply = "Puppy health requires regular vet checkups, timely vaccinations, and preventive care. Maintain a vaccination schedule, monitor for signs of illness, and provide a balanced diet. Consult our health experts for personalized care plans. 🩺";
+        } else if (question.includes('bath') || question.includes('groom') || question.includes('brush')) {
+          reply = "Luxury grooming involves gentle brushing, appropriate bathing frequency (every 4-6 weeks), nail trimming, and ear cleaning. Use premium puppy-safe products and create positive grooming experiences. Our grooming specialists can create a custom care routine. ✨";
+        } else if (question.includes('bark') || question.includes('noise') || question.includes('loud')) {
+          reply = "Excessive barking often indicates unmet needs. Identify triggers (boredom, anxiety, attention-seeking) and address them through exercise, mental stimulation, and positive reinforcement training. Our behavior specialists can create a customized calming protocol. 🔇";
+        } else if (question.includes('sleep') || question.includes('rest') || question.includes('bed')) {
+          reply = "Quality sleep is essential for puppy development. Provide a comfortable bed in a quiet area, establish a consistent bedtime routine, and ensure adequate daytime exercise. Our sleep consultants can design the perfect rest environment. 🌙";
+        } else if (question.includes('social') || question.includes('people') || question.includes('other dog')) {
+          reply = "Proper socialization involves gradual exposure to new experiences in a positive, controlled manner. Start with calm environments, reward calm behavior, and gradually increase exposure. Our socialization experts can create a safe exposure plan. 🤝";
+        }
+
+        // Display response with premium styling
+        answerText.innerHTML = `<span style="color: var(--gold-light);">${reply}</span>`;
+        answerBox.style.display = 'block';
+        answerBox.style.animation = 'fadeIn 0.5s ease';
+
+        // Reset form
+        document.getElementById('questionLuxury').value = "";
+
+        // Add premium animation to answer box
+        answerBox.style.boxShadow = '0 0 30px rgba(212, 175, 55, 0.3)';
+        setTimeout(() => {
+          answerBox.style.boxShadow = '';
+        }, 1000);
+      });
+
+      // Add keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          window.scrollBy({
+            top: e.key === 'ArrowDown' ? 150 : -150,
+            behavior: 'smooth'
+          });
+        }
+
+        // Space to flip focused card
+        if (e.code === 'Space' && document.activeElement === document.body) {
+          e.preventDefault();
+          const cardsArray = Array.from(cards);
+          const centerCard = cardsArray.find(card => {
+            const rect = card.getBoundingClientRect();
+            return rect.top < window.innerHeight / 2 && rect.bottom > window.innerHeight / 2;
+          });
+
+          if (centerCard) {
+            centerCard.classList.toggle('flipped');
+          }
+        }
+      });
+    });
+    $(document).ready(function () {
+    // Handle form submission
+    $("#reviewForm").submit(function (e) {
+      e.preventDefault();
+
+      let name = $("#name").val();
+      let rating = $("#rating").val();
+      let review = $("#reviewText").val();
+      
+      if (!name || !rating || !review) {
+        alert("Please fill in all fields before submitting.");
+        return;
+      }
+
+      // Create star rating HTML
+      let starsHtml = '';
+      for (let i = 0; i < 5; i++) {
+        if (i < rating) {
+          starsHtml += '<i class="fas fa-star"></i>';
+        } else {
+          starsHtml += '<i class="far fa-star"></i>';
+        }
+      }
+
+      // Create new review card
+      let reviewCard = `
+        <div class="review-card">
+          <div class="stars">${starsHtml}</div>
+          <p class="review-text">"${review}"</p>
+          <p class="reviewer-name">- ${name}</p>
+        </div>
+      `;
+
+      // Add new review to container with fade-in effect
+      let $newCard = $(reviewCard).hide();
+      $("#reviewsContainer").append($newCard);
+      $newCard.fadeIn(800);
+
+      // Show success message
+      $("#successMessage").fadeIn(300).delay(3000).fadeOut(500);
+
+      // Clear form
+      this.reset();
+      
+      // Scroll to new review
+      $('html, body').animate({
+        scrollTop: $newCard.offset().top - 200
+      }, 1000);
+    });
+
+    // Add hover effect to existing stars
+    $(".stars i").hover(
+      function() {
+        $(this).addClass("gold-accent");
+      },
+      function() {
+        $(this).removeClass("gold-accent");
+      }
+    );
+
+    // Add animation to form elements on focus
+    $("input, select, textarea").focus(function() {
+      $(this).parent().addClass("gold-accent");
+    }).blur(function() {
+      $(this).parent().removeClass("gold-accent");
+    });
+  });   
+  </script>
+  <header id="blog">
+    <h1>🐾 Puppy Lover Blog Page</h1>
+    <p>Care • Love • Training • Breeds</p>
+  </header>
+
+  <section class="blog-container">
+    <div class="carousel-wrapper">
+      <div class="carousel" id="carousel">
+        <div class="blog-card">
+          <img
+            src="https://images.unsplash.com/photo-1552053831-71594a27632d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Golden Retriever" />
+          <div class="blog-content">
+            <h2>Golden Retriever Care Tips</h2>
+            <p>Golden Retrievers are friendly, loyal, and intelligent dogs. Learn how to keep them healthy and happy
+              with proper nutrition, exercise, and grooming techniques.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <img
+            src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="German Shepherd" />
+          <div class="blog-content">
+            <h2>German Shepherd Training</h2>
+            <p>German Shepherds are highly trainable and protective. Discover effective training techniques for
+              obedience, socialization, and advanced commands.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <img
+            src="https://images.unsplash.com/photo-1593134257782-e89567b7718a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Cute Puppy" />
+          <div class="blog-content">
+            <h2>How to Raise a Happy Puppy</h2>
+            <p>Raising a puppy needs love, patience, and proper care. Here are essential tips for house training,
+              socialization, and creating a safe environment.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <!-- Additional cards for better carousel demonstration -->
+        <div class="blog-card">
+          <img
+            src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Puppy Training" />
+          <div class="blog-content">
+            <h2>Puppy Training Fundamentals</h2>
+            <p>Master the basics of puppy training with our step-by-step guide to commands, potty training, and
+              building
+              a strong bond with your new friend.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+
+        <div class="blog-card">
+          <img src="puppy1.jpg" alt="Puppy Nutrition" />
+          <div class="blog-content">
+            <h2>Nutrition Guide for Puppies</h2>
+            <p>Learn about the dietary needs of growing puppies, including recommended food types, portion sizes, and
+              feeding schedules for different breeds.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <img src="puppy3.jpg" alt="Puppy Nutrition" />
+          <div class="blog-content">
+            <h2>Nutrition Guide for Puppies</h2>
+            <p>Learn about the dietary needs of growing puppies, including recommended food types, portion sizes, and
+              feeding schedules for different breeds.</p>
+            <a href="#" class="read-more">Read More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="carousel-nav">
+      <button class="carousel-btn" id="prevBtn">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+
+      <div class="carousel-dots" id="dotsContainer">
+        <!-- Dots will be generated by JavaScript -->
+      </div>
+
+      <button class="carousel-btn" id="nextBtn">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+
+      <div class="puppy-counter">
+        <i class="fas fa-paw puppy-icon"></i>
+        <span id="currentSlide">1</span> / <span id="totalSlides">5</span>
+      </div>
+    </div>
+  </section>
+  <section id="nutrition" class="age-section">
+    <h2 class="text-center">Nutrition & Diet Page</h2>
+    <p class="text-center">Diet by Age</p>
+    <div class="age-grid">
+      <!-- Puppy Diet Card -->
+      <div class="age-card">
+        <div class="front">
+          <img src="puppy3.jpg" alt="Puppy Diet">
+          <h3>Puppy Diet</h3>
+          <p>Puppies need high protein and calcium for growth. Feed soft food, boiled eggs, rice, and milk-based
+            products.</p>
+        </div>
+        <div class="back">
+          <h3>Healthy Tip 🐾</h3>
+          <p>Always provide fresh water and age-appropriate portions. Puppies need to eat 3-4 times a day with
+            nutrient-rich food for proper development.</p>
+          <p>🍖 High protein | 🥛 Calcium | 🥚 Eggs | 🍚 Rice</p>
+        </div>
+      </div>
+
+      <!-- Adult Dog Diet Card -->
+      <div class="age-card">
+        <div class="front">
+          <img
+            src="https://images.unsplash.com/photo-1590419690008-905895e8fe0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Adult Dog Diet">
+          <h3>Adult Dog Diet</h3>
+          <p>Adult dogs need a balanced diet including protein, carbs, vegetables, and healthy fats.</p>
+        </div>
+        <div class="back">
+          <h3>Adult Dog Tips 🐕</h3>
+          <p>Feed adult dogs twice daily. Include lean meats, vegetables, and whole grains. Monitor weight and adjust
+            portions as needed.</p>
+          <p>🥩 Lean protein | 🥦 Vegetables | 🌾 Whole grains | 🥑 Healthy fats</p>
+        </div>
+      </div>
+
+      <!-- Senior Dog Diet Card (Optional - Add if you want a third card) -->
+      <div class="age-card">
+        <div class="front">
+          <img
+            src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+            alt="Senior Dog Diet">
+          <h3>Senior Dog Diet</h3>
+          <p>Senior dogs need fewer calories but more joint-supporting nutrients and easily digestible food.</p>
+        </div>
+        <div class="back">
+          <h3>Senior Care Tips 🐶</h3>
+          <p>Reduce calories to prevent weight gain. Add supplements for joint health. Soft or wet food may be easier
+            to
+            chew and digest.</p>
+          <p>⚖️ Lower calories | 🦴 Joint support | 🍲 Soft food | 💊 Supplements</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-----------------services---------->
+  <div class="wrapper">
+    <!-- Luxury Services Section -->
+    <section id="services" class="section-box">
+      <div class="section-heading fade-top">
+        <h1>Our Premium Puppy Services 🐾</h1>
+        <p>Exquisite care and unparalleled expertise for every Patrona Puppy</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Premium</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-utensils"></i>
+              </div>
+              <h3>Nutrition Guidance 🥣</h3>
+              <p>Tailored meal plans and premium feeding schedules for optimal growth</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Gourmet Nutrition</h3>
+              <p>Expertly crafted meal plans using premium ingredients to ensure your puppy thrives with optimal
+                health and vitality.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Custom Plans</span>
+                <span class="luxury-feature">Premium Ingredients</span>
+                <span class="luxury-feature">Growth Tracking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Expert</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-brain"></i>
+              </div>
+              <h3>Behavior Counseling 🐾</h3>
+              <p>Advanced behavioral solutions for anxiety, barking, and aggression</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Behavioral Excellence</h3>
+              <p>Personalized counseling using positive reinforcement and proven techniques to transform challenging
+                behaviors.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">One-on-One</span>
+                <span class="luxury-feature">Proven Methods</span>
+                <span class="luxury-feature">Ongoing Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Premium</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-tooth"></i>
+              </div>
+              <h3>Dental Care Excellence 🦷</h3>
+              <p>Advanced oral hygiene and preventive dental wellness programs</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Oral Wellness</h3>
+              <p>Comprehensive dental care plans including professional cleaning guidance and premium oral care
+                products.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Preventive Care</span>
+                <span class="luxury-feature">Premium Products</span>
+                <span class="luxury-feature">Expert Guidance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Active</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-running"></i>
+              </div>
+              <h3>Fitness & Playtime 🏃‍♂️</h3>
+              <p>Custom activity plans for physical fitness and mental stimulation</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Active Lifestyle</h3>
+              <p>Tailored exercise routines and enrichment activities to keep your puppy physically fit and mentally
+                engaged.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Custom Routines</span>
+                <span class="luxury-feature">Enrichment Games</span>
+                <span class="luxury-feature">Progress Tracking</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Social</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>Socialization Mastery 🐕‍🦺</h3>
+              <p>Building confidence around people, pets, and new environments</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Social Confidence</h3>
+              <p>Gradual exposure techniques and confidence-building exercises to create a well-adjusted, sociable
+                puppy.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Gradual Exposure</span>
+                <span class="luxury-feature">Confidence Building</span>
+                <span class="luxury-feature">Safe Environments</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Comfort</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-bed"></i>
+              </div>
+              <h3>Sleep & Comfort Care 🛏️</h3>
+              <p>Creating tranquil routines and premium sleeping environments</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Restful Sanctuary</h3>
+              <p>Customized sleep environments and calming routines to ensure your puppy gets restorative, quality
+                sleep.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Sleep Analysis</span>
+                <span class="luxury-feature">Comfort Solutions</span>
+                <span class="luxury-feature">Calming Techniques</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 7 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Growth</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-seedling"></i>
+              </div>
+              <h3>Developmental Guidance 🐶</h3>
+              <p>Expert support through every growth stage and milestone</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Holistic Growth</h3>
+              <p>Comprehensive developmental tracking and milestone achievement plans tailored to your puppy's unique
+                journey.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Milestone Tracking</span>
+                <span class="luxury-feature">Personalized Plans</span>
+                <span class="luxury-feature">Expert Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 8 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Mental</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-lightbulb"></i>
+              </div>
+              <h3>Mental Enrichment 🧠</h3>
+              <p>Advanced brain games and cognitive stimulation activities</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Cognitive Excellence</h3>
+              <p>Innovative mental stimulation exercises and enrichment activities designed to challenge and engage
+                your puppy's mind.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Brain Games</span>
+                <span class="luxury-feature">Problem Solving</span>
+                <span class="luxury-feature">Cognitive Growth</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 9 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Home</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-home"></i>
+              </div>
+              <h3>Home Environment Design 🏡</h3>
+              <p>Creating safe, comfortable, and stimulating living spaces</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Canine Sanctuary</h3>
+              <p>Expert guidance in designing optimal living environments that prioritize safety, comfort, and mental
+                stimulation.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Safety Assessment</span>
+                <span class="luxury-feature">Comfort Design</span>
+                <span class="luxury-feature">Stimulation Zones</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 10 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Training</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-graduation-cap"></i>
+              </div>
+              <h3>Premium Training Support 🎓</h3>
+              <p>Advanced obedience and specialized skill development</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Training Excellence</h3>
+              <p>Comprehensive training programs using positive reinforcement to build strong bonds and impeccable
+                obedience.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Positive Methods</span>
+                <span class="luxury-feature">Skill Building</span>
+                <span class="luxury-feature">Bond Strengthening</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 11 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Health</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-heartbeat"></i>
+              </div>
+              <h3>Health & Wellness Care 🩺</h3>
+              <p>Comprehensive health monitoring and preventive care guidance</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Wellness Priority</h3>
+              <p>Proactive health monitoring, vaccination schedules, and preventive care plans to ensure lifelong
+                vitality.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Preventive Care</span>
+                <span class="luxury-feature">Health Monitoring</span>
+                <span class="luxury-feature">Expert Guidance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 12 -->
+        <div class="service-card-luxury">
+          <div class="premium-badge">Spa</div>
+          <div class="service-card-inner-luxury">
+            <div class="service-card-front-luxury">
+              <div class="icon-container">
+                <i class="fas fa-spa"></i>
+              </div>
+              <h3>Luxury Grooming Care 🛁</h3>
+              <p>Premium grooming experiences for comfort and well-being</p>
+            </div>
+            <div class="service-card-back-luxury">
+              <h3>Spa Experience</h3>
+              <p>Gentle, stress-free grooming routines using premium products to keep your puppy clean, comfortable,
+                and healthy.</p>
+              <div class="luxury-features">
+                <span class="luxury-feature">Gentle Techniques</span>
+                <span class="luxury-feature">Premium Products</span>
+                <span class="luxury-feature">Stress-Free</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Luxury Query Section -->
+    <section id="query" class="section-box">
+      <div class="section-heading fade-top">
+        <h1>Consult Our Experts 💭</h1>
+        <p>Premium guidance and personalized solutions for your Patrona Puppy</p>
+      </div>
+
+      <div class="query-content-luxury">
+        <div class="query-info-luxury">
+          <h2>Your Puppy Deserves Excellence</h2>
+          <p>Connect with our certified puppy specialists for personalized advice on nutrition, training, health, and
+            overall well-being.</p>
+          <ul>
+            <li><i class="fas fa-paw"></i> Premium Nutrition Planning</li>
+            <li><i class="fas fa-brain"></i> Behavioral Excellence</li>
+            <li><i class="fas fa-tooth"></i> Dental Wellness Programs</li>
+            <li><i class="fas fa-running"></i> Fitness & Activity Plans</li>
+            <li><i class="fas fa-users"></i> Socialization Strategies</li>
+            <li><i class="fas fa-bed"></i> Sleep & Comfort Solutions</li>
+            <li><i class="fas fa-seedling"></i> Developmental Tracking</li>
+            <li><i class="fas fa-heartbeat"></i> Health & Wellness Care</li>
+          </ul>
+        </div>
+
+        <div class="query-box-luxury">
+          <h3>Request Expert Consultation</h3>
+          <form class="form-luxury" id="queryFormLuxury">
+            <input type="text" class="input-luxury" placeholder="Your Name" required />
+            <input type="email" class="input-luxury" placeholder="Your Email" required />
+            <textarea class="textarea-luxury" id="questionLuxury"
+              placeholder="Describe your puppy's needs or ask your question..." required></textarea>
+            <button type="submit" class="btn-luxury">Get Expert Advice</button>
+          </form>
+
+          <div class="answer-box-luxury" id="answerBoxLuxury">
+            <strong><i class="fas fa-crown"></i> Patrona Puppy Expert Says:</strong>
+            <p id="answerTextLuxury"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="review" class="reviews">
+    <h2>Client Testimonials</h2>
+    <p class="section-subtitle">Discover what our distinguished clients have to say about their exceptional experiences with our services.</p>
+  
+    <div class="reviews-container" id="reviewsContainer">
+      <div class="review-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="review-text">"An absolutely exceptional experience from start to finish. The attention to detail and personalized service exceeded all expectations. Highly recommended for those who appreciate true excellence."</p>
+        <p class="reviewer-name">- Isabella Montgomery</p>
+      </div>
+  
+      <div class="review-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star-half-alt"></i>
+        </div>
+        <p class="review-text">"The quality of service is unparalleled. Every aspect was meticulously curated to perfection. I've never encountered such professionalism combined with genuine care for client satisfaction."</p>
+        <p class="reviewer-name">- Alexander Whitmore</p>
+      </div>
+  
+      <div class="review-card">
+        <div class="stars">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="review-text">"A transformative experience that redefines luxury. The team's expertise and dedication are evident in every interaction. This is what five-star service truly looks like."</p>
+        <p class="reviewer-name">- Genevieve Sterling</p>
+      </div>
+    </div>
+  
+    <!-- Luxury Review Form -->
+    <div class="review-form">
+      <h3>Share Your Experience</h3>
+      <form id="reviewForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your full name" required>
+        </div>
+        
+        <div class="form-group">
+          <label for="rating">Rating</label>
+          <select id="rating" required>
+            <option value="">Select your rating</option>
+            <option value="5">★★★★★ - Exceptional</option>
+            <option value="4">★★★★ - Excellent</option>
+            <option value="3">★★★ - Very Good</option>
+            <option value="2">★★ - Good</option>
+            <option value="1">★ - Fair</option>
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label for="reviewText">Your Review</label>
+          <textarea id="reviewText" rows="5" placeholder="Tell us about your experience..." required></textarea>
+        </div>
+  
+        <button type="submit">
+          <i class="fas fa-paper-plane" style="margin-right: 8px;"></i> Submit Review
+        </button>
+        
+        <div class="success-message" id="successMessage">
+          <i class="fas fa-check-circle" style="margin-right: 10px;"></i>
+          Thank you for your review! It has been submitted successfully.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-container">
+
+      <!-- Logo & About -->
+      <div class="footer-box">
+        <h2 class="logo">🐾 Petrona</h2>
+        <p>
+          Your ultimate guide to the wonderful world of puppies.
+          Discover breeds, learn care tips, and find your perfect furry companion.
+        </p>
+
+        <ul class="contact">
+          <li>📞 +1 (234) 567-890</li>
+          <li>✉ hello@puppypedia.com</li>
+          <li>📍 123 Puppy Lane, Pet City</li>
+        </ul>
+      </div>
+
+      <!-- Explore -->
+      <div class="footer-box">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#">All Breeds</a></li>
+          <li><a href="#">Puppy Care</a></li>
+          <li><a href="#">Training Tips</a></li>
+          <li><a href="#">Health Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div class="footer-box">
+        <h3>Resources</h3>
+        <ul>
+          <li><a href="#">Adoption Centers</a></li>
+          <li><a href="#">Vet Finder</a></li>
+          <li><a href="#">Pet Insurance</a></li>
+          <li><a href="#">Community</a></li>
+        </ul>
+      </div>
+      <!-- Company -->
+      <div class="footer-box">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Made with 🤍 for puppy lovers everywhere</p>
+    </div>
+  </footer>
+</body>
+
+</html>
